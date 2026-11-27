@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>햇살가득한의원 | Sunshine Korean Medicine Clinic</title>
+  <meta name="description" content="서울 성북구 돌곶이역 7번 출구 도보 1분, 햇살가득한의원. 초음파 정밀 진단 기반 근골격 조직재생·관절기능 회복 클리닉. 평일 21시 야간진료 및 토·일·공휴일 진료." />
+  <link rel="icon" type="image/png" href="logo-mark.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpClientId=9pwaoug3c9&ncpKeyId=9pwaoug3c9&submodules=geocoder"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F4',
+            sand: '#F2EFE9',
+            stone: '#E4DFD5',
+            forest: '#1F2A24',
+            moss: '#3A4D42',
+            amberwarm: '#9E7B4F',
+            copper: '#A36247',
+            walnut: '#3B2E26',
+            charcoal: '#242422',
+            muted: '#6E6B65'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            serif: ['"Noto Serif KR"', 'serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif KR"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FAF8F4;
+      color: #242422;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+    .page-section { display: none; animation: fadeIn 0.35s ease-out; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-surface {
+      background: linear-gradient(135deg, #FAF8F4 0%, #FAF8F4 62%, #F6F2EA 100%);
+    }
+    .arch-fallback-niche {
+      background: linear-gradient(145deg, #DFD6C7 0%, #EFE9DF 48%, #D8CEBE 100%);
+      box-shadow: inset 12px 16px 32px rgba(90, 72, 54, 0.16), inset -8px -8px 20px rgba(255, 255, 255, 0.55);
+      border: 10px solid #E5DDD0;
+    }
+    .arch-sunbeam {
+      background: linear-gradient(132deg, rgba(255, 248, 232, 0.58) 0%, rgba(255, 248, 232, 0.14) 36%, rgba(120, 96, 70, 0.08) 65%, rgba(255, 248, 232, 0.32) 100%);
+    }
+    .logo-3d-shadow {
+      filter: drop-shadow(0 16px 26px rgba(96, 62, 40, 0.24));
+    }
+    .photo-placeholder {
+      background: linear-gradient(135deg, #F2EFE9 0%, #E7E2D8 100%);
+      border: 1px dashed #BDB5A6;
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-link.active {
+      color: #1F2A24;
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background-color: #A36247;
+    }
+    .admin-tab.active {
+      background-color: #1F2A24;
+      color: #FAF8F4;
+      border-color: #1F2A24;
+    }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+  </style>
+</head>
+<body class="antialiased selection:bg-copper/20 selection:text-forest">
+
+  <!-- 공지 팝업 모달 -->
+  <div id="notice-popup" class="fixed bottom-5 left-5 z-50 w-[330px] sm:w-[360px] bg-white border border-stone shadow-2xl rounded-sm overflow-hidden transition-all duration-300">
+    <div class="bg-forest text-cream px-5 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amberwarm"></span>
+        <span class="text-xs tracking-widest uppercase font-display">SUNSHINE CLINIC NOTICE</span>
+      </div>
+      <button type="button" onclick="closePopup(false)" class="text-cream/70 hover:text-white text-sm" aria-label="닫기">✕</button>
+    </div>
+    <div class="p-5">
+      <p id="popup-badge" class="text-[11px] font-semibold tracking-wider text-amberwarm uppercase mb-1">진료 및 예약 안내</p>
+      <h3 id="popup-title" class="font-serif text-lg font-semibold text-forest leading-snug mb-2.5 whitespace-pre-line">평일 밤 9시 야간진료 및
+주말·공휴일 정상 진료 안내</h3>
+      <p id="popup-desc" class="text-xs text-muted leading-relaxed mb-4 whitespace-pre-line">바쁜 직장인과 학생분들을 위해 평일 오전 9시부터 밤 9시까지 야간진료를 시행하며, 토·일·공휴일도 오전 9시부터 오후 2시까지 점심시간 없이 진료합니다. (우선 예약제 운영)</p>
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <a id="popup-naver-link" href="https://booking.naver.com/booking/16/bizes/1775545" target="_blank" rel="noopener noreferrer"
+           class="text-center py-2.5 px-3 bg-forest text-cream text-xs font-medium hover:bg-moss transition">
+          네이버 예약 →
+        </a>
+        <a id="popup-kakao-link" href="https://pf.kakao.com/_WxkWlG" target="_blank" rel="noopener noreferrer"
+           class="text-center py-2.5 px-3 bg-sand text-forest text-xs font-medium hover:bg-stone transition">
+          카톡 상담 →
+        </a>
+      </div>
+    </div>
+    <div class="bg-cream px-5 py-2.5 border-t border-stone flex items-center justify-between text-[11px] text-muted">
+      <button type="button" onclick="closePopup(true)" class="hover:text-forest underline underline-offset-2">오늘 하루 보지 않기</button>
+      <button type="button" onclick="closePopup(false)" class="hover:text-forest font-medium">닫기</button>
+    </div>
+  </div>
+
+  <!-- 우측 하단 퀵 플로팅 액션 버튼 -->
+  <div id="floating-actions" class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5">
+    <a id="float-naver" href="https://booking.naver.com/booking/16/bizes/1775545" target="_blank" rel="noopener noreferrer"
+       class="flex items-center gap-2.5 bg-forest text-cream px-4 py-3 rounded-full shadow-lg hover:bg-moss transition text-xs font-medium">
+      <span class="w-5 h-5 rounded-full bg-[#03C75A] text-white flex items-center justify-center font-bold text-[11px]">N</span>
+      <span>네이버 예약</span>
+    </a>
+    <a id="float-kakao" href="https://pf.kakao.com/_WxkWlG" target="_blank" rel="noopener noreferrer"
+       class="flex items-center gap-2.5 bg-[#FEE500] text-[#191919] px-4 py-3 rounded-full shadow-lg hover:brightness-95 transition text-xs font-semibold">
+      <span class="w-5 h-5 rounded-full bg-[#191919] text-[#FEE500] flex items-center justify-center font-bold text-[10px]">K</span>
+      <span id="float-kakao-label">카톡 @햇살가득한의원</span>
+    </a>
+    <a id="float-phone" href="tel:02-6952-8575"
+       class="flex items-center gap-2.5 bg-white text-forest border border-stone px-4 py-3 rounded-full shadow-md hover:bg-sand transition text-xs font-medium">
+      <span class="text-copper">☎</span>
+      <span id="float-phone-label">02-6952-8575</span>
+    </a>
+  </div>
+
+  <!-- 상단 고정 헤더 (작은 3D 심볼 logo-mark.png + 자간이 여유 있는 텍스트형 원명) -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-stone/90">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <button type="button" onclick="navigateTo('home')" class="text-left flex items-center gap-3.5 shrink-0 group focus:outline-none">
+        <img id="header-mark-img" src="logo-mark.png" alt="햇살가득한의원 심볼"
+             onerror="this.style.display='none';"
+             class="h-9 sm:h-10 w-auto object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-[1.03]" />
+        <span class="font-serif text-lg sm:text-[21px] font-medium text-walnut tracking-[0.14em] group-hover:text-copper transition">
+          햇살가득한의원
+        </span>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-7 xl:gap-9 text-[14px] text-muted">
+        <button type="button" onclick="navigateTo('about')" data-nav="about" class="nav-link whitespace-nowrap hover:text-forest transition py-1">한의원 소개</button>
+        <button type="button" onclick="navigateTo('signature')" data-nav="signature" class="nav-link whitespace-nowrap hover:text-forest transition py-1">시그니처 치료</button>
+        <button type="button" onclick="navigateTo('columns')" data-nav="columns" class="nav-link whitespace-nowrap hover:text-forest transition py-1">의학칼럼</button>
+        <button type="button" onclick="navigateTo('news')" data-nav="news" class="nav-link whitespace-nowrap hover:text-forest transition py-1">한의원 소식</button>
+        <button type="button" onclick="navigateTo('reservation')" data-nav="reservation" class="nav-link whitespace-nowrap hover:text-forest transition py-1">오시는 길·예약</button>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a id="header-naver-btn" href="https://booking.naver.com/booking/16/bizes/1775545" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center px-5 py-2 border border-walnut/40 text-walnut text-xs font-medium tracking-wider hover:bg-forest hover:text-cream hover:border-forest transition whitespace-nowrap rounded-[2px]">
+          예약
+        </a>
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 border border-stone text-forest hover:bg-sand transition" aria-label="메뉴 열기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-stone px-6 py-5 space-y-3">
+      <button type="button" onclick="navigateTo('home')" class="block w-full text-left py-2 text-sm font-medium text-forest border-b border-stone/60">홈 (HOME)</button>
+      <button type="button" onclick="navigateTo('about')" class="block w-full text-left py-2 text-sm font-medium text-forest border-b border-stone/60">한의원 소개 (ABOUT)</button>
+      <button type="button" onclick="navigateTo('signature')" class="block w-full text-left py-2 text-sm font-medium text-forest border-b border-stone/60">시그니처 치료 (SIGNATURE)</button>
+      <button type="button" onclick="navigateTo('columns')" class="block w-full text-left py-2 text-sm font-medium text-forest border-b border-stone/60">의학칼럼 (MEDICAL COLUMN)</button>
+      <button type="button" onclick="navigateTo('news')" class="block w-full text-left py-2 text-sm font-medium text-forest border-b border-stone/60">한의원 소식 (CLINIC NEWS)</button>
+      <button type="button" onclick="navigateTo('reservation')" class="block w-full text-left py-2 text-sm font-medium text-forest">오시는 길 · 예약 (RESERVATION)</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         PAGE 1: HOME (좌측 에디토리얼 카피 + 우측 아치형 햇살 3D 심볼 쇼케이스)
+    ========================================================== -->
+    <section id="page-home" class="page-section active">
+      <div class="hero-surface border-b border-stone/80 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-14 lg:pt-16 lg:pb-0">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- 좌측: 에디토리얼 브랜드 메시지 및 CTA -->
+            <div class="lg:col-span-7 space-y-6 lg:pb-16 text-left">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-[1px] bg-amberwarm"></span>
+                <p class="font-display text-xs sm:text-[13px] tracking-[0.24em] text-amberwarm uppercase font-medium">
+                  SUNSHINE KOREAN MEDICINE CLINIC
+                </p>
+              </div>
+
+              <h1 id="home-hero-title" class="font-serif text-3xl sm:text-4xl lg:text-[46px] font-medium text-forest leading-[1.34] tracking-tight whitespace-pre-line">당장의 진통을 넘어,
+조직의 재생과 본연의
+기능을 회복합니다.</h1>
+
+              <p id="home-hero-desc" class="text-sm sm:text-[15px] text-muted leading-relaxed max-w-xl whitespace-pre-line">초음파 정밀 진단 기반 근골격 조직재생 · 관절기능 회복 클리닉</p>
+
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button type="button" onclick="navigateTo('signature')"
+                        class="px-7 py-3.5 bg-forest text-cream text-xs sm:text-sm font-medium hover:bg-moss transition rounded-[2px]">
+                  시그니처 치료 보기 →
+                </button>
+                <button type="button" onclick="navigateTo('reservation')"
+                        class="px-7 py-3.5 bg-white border border-walnut/30 text-forest text-xs sm:text-sm font-medium hover:bg-sand transition rounded-[2px]">
+                  오시는 길 · 예약
+                </button>
+              </div>
+
+              <p id="home-quick-line" class="pt-2 text-xs text-muted tracking-wide">
+                돌곶이역 7번 출구 도보 1분 · 평일 21시 야간 · 주말/공휴일 진료
+              </p>
+            </div>
+
+            <!-- 우측: 아치형 햇살 3D 로고 쇼케이스 (hero-arch.jpg 우선 노출, 없을 시 CSS 아치 + logo-mark.png 자동 폴백) -->
+            <div class="lg:col-span-5 flex items-end justify-center lg:justify-end">
+              <div class="relative w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[430px]">
+                <img id="home-hero-arch-img" src="hero-arch.jpg" alt="햇살가득한의원 햇살 아치 3D 심볼"
+                     onerror="this.classList.add('hidden'); document.getElementById('home-hero-arch-fallback').classList.remove('hidden');"
+                     class="w-full h-auto object-contain block select-none" />
+
+                <!-- hero-arch.jpg 미배치 시 자동 작동하는 CSS 스톤 아치 + logo-mark.png 폴백 -->
+                <div id="home-hero-arch-fallback" class="hidden arch-fallback-niche relative w-full aspect-[3/3.8] rounded-t-full overflow-hidden flex items-center justify-center p-10">
+                  <div class="arch-sunbeam absolute inset-0 pointer-events-none"></div>
+                  <img src="logo-mark.png" alt="햇살가득한의원 3D 심볼"
+                       class="logo-3d-shadow relative z-10 w-36 sm:w-44 h-auto object-contain select-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 히어로 하단 3단 핵심 진료 축 스트립 -->
+        <div class="bg-sand/85 border-t border-stone">
+          <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 grid md:grid-cols-3 md:divide-x md:divide-stone gap-4 md:gap-0 text-center">
+            <button type="button" onclick="navigateTo('signature', 'prog-01')" class="group flex items-center justify-center gap-2.5 py-1.5 hover:text-copper transition">
+              <span class="font-display text-base font-semibold text-amberwarm">01</span>
+              <span class="font-serif text-sm sm:text-[15px] font-medium text-forest group-hover:text-copper transition">초음파 정밀 진단</span>
+            </button>
+            <button type="button" onclick="navigateTo('signature', 'prog-01')" class="group flex items-center justify-center gap-2.5 py-1.5 hover:text-copper transition">
+              <span class="font-display text-base font-semibold text-amberwarm">02</span>
+              <span class="font-serif text-sm sm:text-[15px] font-medium text-forest group-hover:text-copper transition">근골격 조직재생 치료</span>
+            </button>
+            <button type="button" onclick="navigateTo('about')" class="group flex items-center justify-center gap-2.5 py-1.5 hover:text-copper transition">
+              <span class="font-display text-base font-semibold text-amberwarm">03</span>
+              <span class="font-serif text-sm sm:text-[15px] font-medium text-forest group-hover:text-copper transition">공동 대표원장 책임 진료</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 진료 철학 요약 밴드 -->
+      <div class="bg-cream border-b border-stone py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="max-w-3xl mb-12">
+            <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-2">MEDICAL STANDARD</p>
+            <h2 id="home-phil-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-forest leading-snug whitespace-pre-line">따뜻한 시선과 객관적 진단으로
+회복의 기준을 세웁니다</h2>
+          </div>
+          <div id="home-phil-cards" class="grid md:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+
+      <!-- 시그니처 통합 클리닉 요약 -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-2">SIGNATURE PROGRAMS</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-forest">햇살가득한의원 통합 치료 프로그램</h2>
+          </div>
+          <button type="button" onclick="navigateTo('signature')" class="text-xs font-medium text-forest underline underline-offset-4 hover:text-copper">
+            전체 프로그램 상세 보기 →
+          </button>
+        </div>
+
+        <div id="home-sig-summary-grid" class="grid lg:grid-cols-3 gap-7"></div>
+      </div>
+
+      <!-- 하단 진료시간 및 오시는 길 요약 배너 -->
+      <div class="bg-forest text-cream py-16">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase">HOURS & LOCATION</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold">햇살가득한의원 진료 안내</h2>
+            <p id="home-banner-loc" class="text-xs sm:text-sm text-cream/80 leading-relaxed whitespace-pre-line">서울 성북구 돌곶이로 75, 용호빌딩 2층
+6호선 돌곶이역 7번 출구 도보 1분 · 용호빌딩 주차장 2시간 무료 지원</p>
+            <div class="pt-3 flex flex-wrap gap-2.5">
+              <button type="button" onclick="navigateTo('reservation')" class="px-5 py-2.5 bg-amberwarm text-white text-xs font-medium hover:brightness-110 transition">
+                네이버 지도 · 주차 상세 안내
+              </button>
+              <a id="home-banner-tel" href="tel:02-6952-8575" class="px-5 py-2.5 border border-cream/30 text-cream text-xs font-medium hover:bg-white/10 transition">
+                전화 문의 02-6952-8575
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-moss/60 border border-cream/15 p-6 sm:p-8 grid sm:grid-cols-2 gap-6 text-xs sm:text-sm">
+            <div class="space-y-2.5">
+              <p class="text-amberwarm font-semibold tracking-wider text-xs">평일 야간진료</p>
+              <div class="flex justify-between border-b border-cream/10 pb-2">
+                <span class="text-cream/80">월 · 화 · 수 · 목 · 금</span>
+                <span id="hours-weekday" class="font-semibold">09:00 – 21:00</span>
+              </div>
+              <div class="flex justify-between text-cream/70 text-xs">
+                <span>점심시간</span>
+                <span id="hours-weekday-lunch">13:00 – 14:00</span>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <p class="text-amberwarm font-semibold tracking-wider text-xs">주말 · 공휴일 진료 (우선 예약제)</p>
+              <div class="flex justify-between border-b border-cream/10 pb-2">
+                <span class="text-cream/80">토 · 일 · 공휴일</span>
+                <span id="hours-weekend" class="font-semibold">09:00 – 14:00</span>
+              </div>
+              <div class="flex justify-between text-cream/70 text-xs">
+                <span>점심시간</span>
+                <span id="hours-weekend-lunch">점심시간 없이 진료</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: ABOUT
+    ========================================================== -->
+    <section id="page-about" class="page-section">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div class="max-w-3xl mb-14">
+          <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-2">ABOUT SUNSHINE CLINIC</p>
+          <h1 id="about-title" class="font-serif text-3xl sm:text-4xl font-semibold text-forest leading-snug mb-4 whitespace-pre-line">정확한 진단과 따뜻한 회복이
+만나는 곳, 햇살가득한의원</h1>
+          <p id="about-desc" class="text-sm sm:text-base text-muted leading-relaxed whitespace-pre-line">햇살가득한의원은 통증과 질환으로 지친 몸과 마음에 햇살 같은 온기와 회복의 에너지를 전합니다. 단순히 일시적인 증상 완화에 그치지 않고, 정밀한 검사를 토대로 조직의 재생과 신체 균형 회복을 목표로 진료합니다.</p>
+        </div>
+
+        <!-- 2인 공동 대표원장 소개 -->
+        <div class="mb-20">
+          <div class="border-b border-stone pb-4 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-1">MEDICAL DIRECTORS</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-forest">공동 대표원장 소개</h2>
+            </div>
+            <p class="text-xs text-muted">초진 검사부터 맞춤 치료 설계까지 두 대표원장이 책임 진료합니다.</p>
+          </div>
+
+          <div id="directors-grid" class="grid md:grid-cols-2 gap-10 lg:gap-12"></div>
+        </div>
+
+        <!-- 4대 위생 · 안심 진료 기준 -->
+        <div class="mb-20 bg-sand/60 border border-stone p-8 sm:p-12">
+          <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-2">HYGIENE & CARE STANDARD</p>
+          <h2 class="font-serif text-2xl font-semibold text-forest mb-8">환자분을 위한 햇살가득한의원 4대 위생 약속</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-cream p-5 border border-stone">
+              <p class="text-xs font-semibold text-amberwarm mb-1.5">01 · 1회용 침습 기기</p>
+              <h3 class="font-serif text-base font-semibold text-forest mb-2">멸균 1회용 침·약침기</h3>
+              <p class="text-xs text-muted leading-relaxed">모든 침, 부항 컵, 약침 주사기는 멸균된 1회용 정품만을 사용하며 시술 직후 전량 폐기합니다.</p>
+            </div>
+            <div class="bg-cream p-5 border border-stone">
+              <p class="text-xs font-semibold text-amberwarm mb-1.5">02 · 환자복 위생 관리</p>
+              <h3 class="font-serif text-base font-semibold text-forest mb-2">1인 1회 착용 후 세탁</h3>
+              <p class="text-xs text-muted leading-relaxed">모든 환자복은 1회 착용 후 즉시 세탁·살균 건조하여 언제나 보송하고 청결한 상태로 제공합니다.</p>
+            </div>
+            <div class="bg-cream p-5 border border-stone">
+              <p class="text-xs font-semibold text-amberwarm mb-1.5">03 · 베드 위생 시트</p>
+              <h3 class="font-serif text-base font-semibold text-forest mb-2">매 진료 시 베드 소독</h3>
+              <p class="text-xs text-muted leading-relaxed">베드 및 얼굴 접촉 부위 위생 시트를 매 환자분마다 교체하고 치료실 표면 소독을 철저히 시행합니다.</p>
+            </div>
+            <div class="bg-cream p-5 border border-stone">
+              <p class="text-xs font-semibold text-amberwarm mb-1.5">04 · 청정 한약 조제</p>
+              <h3 class="font-serif text-base font-semibold text-forest mb-2">엄선된 규격 한약재</h3>
+              <p class="text-xs text-muted leading-relaxed">식약처 인증(GMP)을 통과한 정품 한약재만을 사용하여 안전하고 신뢰할 수 있는 탕약·환약을 조제합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 원내 공간 둘러보기 갤러리 -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+              <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-1">CLINIC SPACE</p>
+              <h2 class="font-serif text-2xl font-semibold text-forest">원내 공간 둘러보기</h2>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" onclick="filterGallery('all', this)" class="gal-btn px-3.5 py-1.5 bg-forest text-cream">전체 공간</button>
+              <button type="button" onclick="filterGallery('lobby', this)" class="gal-btn px-3.5 py-1.5 bg-white border border-stone text-muted hover:text-forest">접수 · 대기실</button>
+              <button type="button" onclick="filterGallery('exam', this)" class="gal-btn px-3.5 py-1.5 bg-white border border-stone text-muted hover:text-forest">진료 · 검사실</button>
+              <button type="button" onclick="filterGallery('treat', this)" class="gal-btn px-3.5 py-1.5 bg-white border border-stone text-muted hover:text-forest">치료 · 추나실</button>
+            </div>
+          </div>
+
+          <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: SIGNATURE
+    ========================================================== -->
+    <section id="page-signature" class="page-section">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div class="max-w-3xl mb-10">
+          <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-2">SIGNATURE INTEGRATED CARE</p>
+          <h1 id="sig-page-title" class="font-serif text-3xl sm:text-4xl font-semibold text-forest leading-snug mb-4 whitespace-pre-line">단일 술기를 넘어,
+회복의 전 과정을 설계하는 통합 프로그램</h1>
+          <p id="sig-page-desc" class="text-sm sm:text-base text-muted leading-relaxed whitespace-pre-line">햇살가득한의원은 증상 하나만을 따로 떼어 보지 않습니다. 정밀 검사로 원인을 규명하고, 국소 조직 재생·구조 교정·신경 안정·내적 회복력 강화를 유기적으로 결합한 단계별 프로그램을 운영합니다.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pb-10 mb-14 border-b border-stone text-xs">
+          <button type="button" onclick="scrollToElement('prog-01')" class="px-4 py-2.5 bg-forest text-cream font-medium">
+            01. 근골격 조직재생 · 관절기능 회복
+          </button>
+          <button type="button" onclick="scrollToElement('prog-02')" class="px-4 py-2.5 bg-white border border-stone text-forest hover:bg-sand transition">
+            02. 옴니핏 자율신경 · 스트레스 밸런스
+          </button>
+          <button type="button" onclick="scrollToElement('prog-03')" class="px-4 py-2.5 bg-white border border-stone text-forest hover:bg-sand transition">
+            03. 면역 · 만성피로 · 호르몬 리커버리
+          </button>
+        </div>
+
+        <!-- PROGRAM 01 상세 -->
+        <div id="prog-01" class="mb-24 scroll-mt-28">
+          <div class="bg-white border border-stone p-7 sm:p-12">
+            <div class="grid lg:grid-cols-12 gap-8 items-start mb-10">
+              <div class="lg:col-span-7 space-y-4">
+                <span class="inline-block px-3 py-1 bg-amberwarm/15 text-amberwarm text-xs font-semibold tracking-wider">
+                  PROGRAM 01 · MUSCULOSKELETAL REGENERATION
+                </span>
+                <h2 id="p1-title" class="font-serif text-2xl sm:text-3xl font-semibold text-forest leading-snug whitespace-pre-line">리제너레이션 근골격 조직재생 ·
+관절기능 회복 클리닉</h2>
+                <blockquote id="p1-quote" class="border-l-2 border-amberwarm pl-4 py-1 text-sm sm:text-base font-serif text-forest">
+                  “진통은 잠시 통증을 가릴 뿐, 망가진 조직을 되돌리지 못합니다.”
+                </blockquote>
+                <p id="p1-desc" class="text-xs sm:text-sm text-muted leading-relaxed whitespace-pre-line">햇살가득한의원은 단순한 일시적 통증 감소에만 머무르지 않습니다. 이학적 검사와 근골격계 초음파 진단을 통해 근막·건·인대·신경·골격 구조의 이상을 정확히 파악하고, 손상된 국소 조직의 실질적 재생과 관절 정렬 회복, 신경계 안정, 그리고 저하된 전신 재생력까지 함께 회복시켜 관절 본연의 기능을 되찾는 통합 치료에 초점을 맞춥니다.</p>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="photo-placeholder aspect-[3/2] p-6 flex flex-col justify-end">
+                  <span class="text-[10px] tracking-widest text-amberwarm uppercase">3 : 2 · ULTRASOUND & REGENERATION</span>
+                  <p class="font-serif text-sm font-semibold text-forest">초음파 정밀 진단 및 조직재생 시술 안내</p>
+                  <p class="text-[11px] text-muted mt-1">건·인대 병변 확인 및 화침·고주파·재생약침 통합 케어</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-stone pt-10">
+              <p class="text-xs font-semibold tracking-wider text-amberwarm uppercase mb-6">4-STEP INTEGRATED PROTOCOL</p>
+              <div id="p1-steps-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+
+            <div class="mt-8 bg-sand/60 p-5 border border-stone flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+              <div>
+                <span class="font-semibold text-forest mr-2">주요 적용 대상:</span>
+                <span id="p1-targets" class="text-muted">회전근개 손상·오십견, 테니스·골프엘보, 척추협착증·디스크, 퇴행성 무릎관절염, 만성 발목염좌·족저근막염, 수술 후 기능 재활</span>
+              </div>
+              <a id="sig-naver-btn" href="https://booking.naver.com/booking/16/bizes/1775545" target="_blank" rel="noopener noreferrer"
+                 class="shrink-0 px-4 py-2 bg-forest text-cream font-medium hover:bg-moss transition text-center">
+                정밀 진단 예약하기
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROGRAM 02 & 03 -->
+        <div id="prog-02-03-grid" class="grid lg:grid-cols-2 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: MEDICAL COLUMNS (의학칼럼 전용 게시판 - 소분류 없음)
+    ========================================================== -->
+    <section id="page-columns" class="page-section">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div class="max-w-3xl mb-12">
+          <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-2">MEDICAL COLUMNS</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-3">의학칼럼</h1>
+          <p class="text-sm text-muted leading-relaxed">
+            햇살가득한의원 공동 대표원장이 직접 집필한 근골격 조직재생, 관절 기능 회복, 자율신경 및 한의학 치료 원리 칼럼입니다.
+          </p>
+        </div>
+
+        <div id="columns-grid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5: CLINIC NEWS (한의원 소식 전용 게시판)
+    ========================================================== -->
+    <section id="page-news" class="page-section">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div class="max-w-3xl mb-12">
+          <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-2">CLINIC NEWS & NOTICE</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-3">한의원 소식</h1>
+          <p class="text-sm text-muted leading-relaxed">
+            햇살가득한의원의 진료 일정, 공휴일·야간진료 안내 및 원내 주요 소식을 전해드립니다.
+          </p>
+        </div>
+
+        <div id="news-grid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 6: NON-COVERED FEE GUIDE (하단 푸터 전용 비급여 고지 페이지)
+    ========================================================== -->
+    <section id="page-noncovered" class="page-section">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div class="mb-8">
+          <p class="text-[11px] font-semibold text-amberwarm uppercase tracking-wider mb-1">의료법 제45조에 따른 비급여 진료비용 고지</p>
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-forest mb-2">비급여 진료비용 안내</h1>
+          <p id="clinic-fee-note" class="text-xs text-muted leading-relaxed">
+            * 의료법 제45조 및 동법 시행규칙 제42조의2에 의거하여 본원의 비급여 진료비용을 고지합니다. 치료 부위, 용량, 약재 구성 및 치료 횟수에 따라 금액 구간 내에서 상이할 수 있으며, 진료 전 충분한 설명 후 동의를 거쳐 진행합니다.
+          </p>
+        </div>
+
+        <div class="bg-white border border-stone p-5 sm:p-8">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-sand text-forest border-y border-stone">
+                  <th class="py-3 px-4 font-semibold">구분</th>
+                  <th class="py-3 px-4 font-semibold">항목명</th>
+                  <th class="py-3 px-4 font-semibold">비용 안내</th>
+                  <th class="py-3 px-4 font-semibold">비고</th>
+                </tr>
+              </thead>
+              <tbody id="fee-tbody" class="divide-y divide-stone/70 text-charcoal"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 7: RESERVATION & LOCATION (오시는 길 · 네이버 지도 · 예약)
+    ========================================================== -->
+    <section id="page-reservation" class="page-section">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div class="max-w-3xl mb-12">
+          <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-2">LOCATION & RESERVATION</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mb-3">오시는 길 및 예약 안내</h1>
+          <p id="res-subtitle" class="text-sm text-muted">
+            6호선 돌곶이역 7번 출구에서 도보 1분 거리에 위치해 있으며, 대기 시간을 줄이기 위해 우선 예약제로 운영됩니다.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="relative w-full h-[380px] sm:h-[440px] bg-sand border border-stone overflow-hidden">
+              <div id="naver-map" class="w-full h-full"></div>
+
+              <button type="button" onclick="resetMapCenter()"
+                      class="absolute top-3 right-3 z-10 px-3 py-2 bg-white/95 border border-stone shadow-sm text-xs font-medium text-forest hover:bg-cream transition">
+                ◎ 한의원 위치로 중심 이동
+              </button>
+
+              <div id="map-fallback" class="hidden absolute inset-0 bg-cream/95 p-6 flex flex-col items-center justify-center text-center">
+                <p class="font-display text-xs tracking-widest text-amberwarm uppercase mb-2">NAVER MAP LOCATION</p>
+                <h3 id="fallback-address" class="font-serif text-xl font-semibold text-forest mb-2">서울 성북구 돌곶이로 75, 용호빌딩 2층</h3>
+                <p id="fallback-desc" class="text-xs text-muted max-w-md leading-relaxed mb-5">
+                  6호선 돌곶이역 7번 출구 도보 1분 · 건물 옆 용호빌딩 주차장 2시간 무료 지원
+                </p>
+                <div class="flex flex-wrap justify-center gap-2.5">
+                  <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EB%8F%8C%EA%B3%B6%EC%9D%B4%EB%A1%9C%2075" target="_blank" rel="noopener noreferrer"
+                     class="px-4 py-2.5 bg-[#03C75A] text-white text-xs font-semibold">
+                    네이버 지도에서 바로 보기 ↗
+                  </a>
+                  <button type="button" onclick="copyAddress()" class="px-4 py-2.5 bg-white border border-stone text-forest text-xs font-medium">
+                    도로명 주소 복사
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-stone p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div>
+                <span class="font-semibold text-forest">도로명 주소:</span>
+                <span id="res-address-bar" class="text-charcoal ml-1">서울 성북구 돌곶이로 75, 용호빌딩 2층</span>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button type="button" onclick="copyAddress()" class="px-3.5 py-2 bg-sand text-forest font-medium hover:bg-stone transition">
+                  주소 복사
+                </button>
+                <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EB%8F%8C%EA%B3%B6%EC%9D%B4%EB%A1%9C%2075" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-2 bg-forest text-cream font-medium hover:bg-moss transition">
+                  네이버 지도 크게 보기 ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white border border-stone p-7 space-y-5 text-xs sm:text-sm">
+              <div>
+                <p class="text-[11px] font-semibold text-amberwarm uppercase tracking-wider mb-1">진료시간 (우선 예약제)</p>
+                <div class="space-y-2 mt-2 border-t border-stone pt-3">
+                  <div class="flex justify-between">
+                    <span class="text-muted">평일 (월~금)</span>
+                    <span id="res-weekday" class="font-semibold text-forest">09:00 – 21:00 (야간진료)</span>
+                  </div>
+                  <div class="flex justify-between text-xs">
+                    <span class="text-muted">평일 점심시간</span>
+                    <span id="res-weekday-lunch" class="text-charcoal">13:00 – 14:00</span>
+                  </div>
+                  <div class="flex justify-between pt-2 border-t border-stone/60">
+                    <span class="text-muted">토 · 일 · 공휴일</span>
+                    <span id="res-weekend" class="font-semibold text-forest">09:00 – 14:00</span>
+                  </div>
+                  <div class="flex justify-between text-xs">
+                    <span class="text-muted">주말·공휴일 점심</span>
+                    <span id="res-weekend-lunch" class="text-amberwarm font-medium">점심시간 없이 진료</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-stone pt-4 space-y-2.5 text-xs">
+                <p class="text-[11px] font-semibold text-amberwarm uppercase tracking-wider">교통 및 주차 안내</p>
+                <p id="res-subway" class="text-charcoal leading-relaxed">
+                  <strong>지하철:</strong> 6호선 돌곶이역 7번 출구에서 직진 도보 1분 (용호빌딩 2층)
+                </p>
+                <p id="res-parking" class="text-charcoal leading-relaxed">
+                  <strong>주차 안내:</strong> 건물 옆 용호빌딩 주차장 2시간 무료 주차 지원 (데스크 차량번호 등록)
+                </p>
+              </div>
+
+              <div class="border-t border-stone pt-5 space-y-2.5">
+                <a id="res-naver-btn" href="https://booking.naver.com/booking/16/bizes/1775545" target="_blank" rel="noopener noreferrer"
+                   class="block w-full text-center py-3.5 bg-forest text-cream text-xs sm:text-sm font-semibold hover:bg-moss transition">
+                  네이버 실시간 예약 바로가기 →
+                </a>
+                <a id="res-kakao-btn" href="https://pf.kakao.com/_WxkWlG" target="_blank" rel="noopener noreferrer"
+                   class="block w-full text-center py-3.5 bg-[#FEE500] text-[#191919] text-xs sm:text-sm font-semibold hover:brightness-95 transition">
+                  카카오톡 채널 상담 (@햇살가득한의원) →
+                </a>
+                <a id="res-tel-btn" href="tel:02-6952-8575"
+                   class="block w-full text-center py-3 bg-sand text-forest text-xs sm:text-sm font-medium hover:bg-stone transition">
+                  전화 상담 및 예약 · 02-6952-8575
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 8: ADMIN CMS (통합 관리자 패널: #admin)
+    ========================================================== -->
+    <section id="page-admin" class="page-section bg-sand/50 min-h-screen">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+        <!-- 관리자 로그인 게이트 -->
+        <div id="admin-login-box" class="max-w-md mx-auto bg-white border border-stone p-8 shadow-sm my-10">
+          <p class="font-display text-xs tracking-[0.25em] text-amberwarm uppercase mb-1">SUNSHINE ADMIN CMS</p>
+          <h1 class="font-serif text-2xl font-semibold text-forest mb-2">햇살가득한의원 관리자 로그인</h1>
+          <p class="text-xs text-muted leading-relaxed mb-6">
+            홈페이지의 모든 텍스트, 공지 팝업, 진료시간, 비급여 고지, 의학칼럼, 한의원 소식 및 지도 좌표를 직접 수정하고 저장할 수 있습니다.<br/>
+            <span class="text-amberwarm font-medium">(초기 비밀번호: <code class="bg-cream px-1.5 py-0.5 border border-stone">sunshine2026</code> — 로그인 후 변경 가능)</span>
+          </p>
+          <div class="space-y-3">
+            <input type="password" id="admin-pw-input" onkeydown="if(event.key==='Enter') loginAdmin()" placeholder="관리자 비밀번호 입력"
+                   class="w-full px-4 py-3 text-sm bg-cream border border-stone focus:outline-none focus:border-forest" />
+            <button type="button" onclick="loginAdmin()" class="w-full py-3 bg-forest text-cream text-xs sm:text-sm font-semibold hover:bg-moss transition">
+              관리자 모드 접속하기
+            </button>
+            <button type="button" onclick="navigateTo('home')" class="w-full py-2 text-xs text-muted hover:text-forest">
+              ← 홈페이지 메인으로 돌아가기
+            </button>
+          </div>
+        </div>
+
+        <!-- 관리자 대시보드 본문 -->
+        <div id="admin-dashboard" class="hidden space-y-6">
+          <div class="bg-forest text-cream p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 bg-amberwarm text-white text-[10px] font-semibold uppercase tracking-wider">CMS ADMIN</span>
+                <span id="db-status-badge" class="px-2.5 py-0.5 bg-moss text-cream/90 text-[11px] rounded-xs">로컬 브라우저 저장 모드</span>
+              </div>
+              <h1 class="font-serif text-2xl font-semibold mt-1.5">햇살가득한의원 통합 콘텐츠 관리</h1>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" onclick="saveAllAdminChanges()" class="px-5 py-2.5 bg-amberwarm text-white font-semibold hover:brightness-110 transition">
+                ✓ 변경사항 전체 저장 및 즉시 반영
+              </button>
+              <button type="button" onclick="exportSiteJson()" class="px-3.5 py-2.5 bg-moss text-cream hover:bg-white/15 transition">
+                백업 파일(.json) 다운로드
+              </button>
+              <label class="px-3.5 py-2.5 bg-moss text-cream hover:bg-white/15 transition cursor-pointer">
+                백업 불러오기
+                <input type="file" accept=".json" onchange="importSiteJson(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2.5 border border-cream/30 text-cream/80 hover:text-white transition">
+                로그아웃
+              </button>
+            </div>
+          </div>
+
+          <!-- 관리자 서브 탭 내비게이션 -->
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="switchAdminTab('tab-home', this)" class="admin-tab active px-4 py-2.5 bg-white border border-stone font-medium">1. 홈 · 공지팝업</button>
+            <button type="button" onclick="switchAdminTab('tab-about', this)" class="admin-tab px-4 py-2.5 bg-white border border-stone font-medium">2. 한의원 · 대표원장 소개</button>
+            <button type="button" onclick="switchAdminTab('tab-sig', this)" class="admin-tab px-4 py-2.5 bg-white border border-stone font-medium">3. 시그니처 프로그램</button>
+            <button type="button" onclick="switchAdminTab('tab-columns', this)" class="admin-tab px-4 py-2.5 bg-white border border-stone font-medium">4. 의학칼럼 관리</button>
+            <button type="button" onclick="switchAdminTab('tab-news', this)" class="admin-tab px-4 py-2.5 bg-white border border-stone font-medium">5. 한의원 소식 관리</button>
+            <button type="button" onclick="switchAdminTab('tab-clinic', this)" class="admin-tab px-4 py-2.5 bg-white border border-stone font-medium">6. 비급여 고지표 (하단 전용)</button>
+            <button type="button" onclick="switchAdminTab('tab-loc', this)" class="admin-tab px-4 py-2.5 bg-white border border-stone font-medium">7. 진료시간 · 오시는 길 · 지도좌표</button>
+            <button type="button" onclick="switchAdminTab('tab-cloud', this)" class="admin-tab px-4 py-2.5 bg-white border border-amberwarm text-amberwarm font-semibold">⚙ 클라우드 DB · 비밀번호</button>
+          </div>
+
+          <!-- TAB 1: 홈 · 공지팝업 -->
+          <div id="tab-home" class="admin-panel active bg-white border border-stone p-6 sm:p-8 space-y-6 text-xs">
+            <h2 class="font-serif text-xl font-semibold text-forest border-b border-stone pb-3">공지 팝업 및 홈 메인 문구 관리</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3 bg-cream p-5 border border-stone">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-forest text-sm">메인 공지 팝업 설정</span>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="adm-popup-enabled" class="w-4 h-4 accent-forest" />
+                    <span class="font-medium text-forest">팝업 노출 활성화</span>
+                  </label>
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">상단 소제목</label>
+                  <input type="text" id="adm-popup-badge" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">팝업 제목</label>
+                  <textarea id="adm-popup-title" rows="2" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">팝업 안내 본문</label>
+                  <textarea id="adm-popup-desc" rows="4" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+                </div>
+              </div>
+
+              <div class="space-y-3 bg-cream p-5 border border-stone">
+                <span class="block font-semibold text-forest text-sm">홈 히어로 문구 및 아치 이미지 경로</span>
+                <div>
+                  <label class="block text-muted mb-1">히어로 메인 카피</label>
+                  <textarea id="adm-hero-title" rows="3" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">히어로 서브 설명</label>
+                  <textarea id="adm-hero-desc" rows="2" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">우측 아치 쇼케이스 이미지 (기본: hero-arch.jpg)</label>
+                  <div class="flex gap-2">
+                    <input type="text" id="adm-hero-arch" placeholder="hero-arch.jpg" class="flex-1 px-3 py-2 bg-white border border-stone" />
+                    <label class="px-3 py-2 bg-forest text-cream cursor-pointer shrink-0">
+                      파일 선택
+                      <input type="file" accept="image/*" onchange="handleImageUpload(event, 'adm-hero-arch')" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-cream p-5 border border-stone space-y-4">
+              <span class="block font-semibold text-forest text-sm">홈 진료 철학 3대 카드 수정</span>
+              <div>
+                <label class="block text-muted mb-1">진료 철학 섹션 대제목</label>
+                <textarea id="adm-phil-heading" rows="2" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+              </div>
+              <div id="adm-phil-list" class="grid md:grid-cols-3 gap-4"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: 한의원 · 대표원장 소개 -->
+          <div id="tab-about" class="admin-panel bg-white border border-stone p-6 sm:p-8 space-y-6 text-xs">
+            <h2 class="font-serif text-xl font-semibold text-forest border-b border-stone pb-3">한의원 소개 및 공동 대표원장 약력 · 사진 관리</h2>
+            <div class="grid md:grid-cols-2 gap-4 bg-cream p-5 border border-stone">
+              <div>
+                <label class="block text-muted mb-1">한의원 소개 페이지 대제목</label>
+                <textarea id="adm-about-title" rows="2" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+              </div>
+              <div>
+                <label class="block text-muted mb-1">한의원 소개 본문</label>
+                <textarea id="adm-about-desc" rows="3" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+              </div>
+            </div>
+
+            <div id="adm-directors-list" class="grid md:grid-cols-2 gap-6"></div>
+          </div>
+
+          <!-- TAB 3: 시그니처 프로그램 -->
+          <div id="tab-sig" class="admin-panel bg-white border border-stone p-6 sm:p-8 space-y-6 text-xs">
+            <h2 class="font-serif text-xl font-semibold text-forest border-b border-stone pb-3">시그니처 통합 치료 프로그램 텍스트 관리</h2>
+            <div class="grid md:grid-cols-2 gap-4 bg-cream p-5 border border-stone">
+              <div>
+                <label class="block text-muted mb-1">시그니처 페이지 상단 대제목</label>
+                <textarea id="adm-sig-title" rows="2" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+              </div>
+              <div>
+                <label class="block text-muted mb-1">시그니처 페이지 상단 설명</label>
+                <textarea id="adm-sig-desc" rows="3" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+              </div>
+            </div>
+
+            <div class="bg-cream p-5 border border-stone space-y-4">
+              <span class="block font-semibold text-forest text-sm">Program 01 · 리제너레이션 근골격 조직재생 클리닉</span>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-muted mb-1">프로그램 제목</label>
+                  <textarea id="adm-p1-title" rows="2" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">핵심 철학 인용문</label>
+                  <input type="text" id="adm-p1-quote" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-muted mb-1">프로그램 소개 본문</label>
+                <textarea id="adm-p1-desc" rows="3" class="w-full px-3 py-2 bg-white border border-stone"></textarea>
+              </div>
+              <div>
+                <label class="block text-muted mb-1">주요 적용 대상 안내 문구</label>
+                <input type="text" id="adm-p1-targets" class="w-full px-3 py-2 bg-white border border-stone" />
+              </div>
+              <div id="adm-p1-steps" class="grid md:grid-cols-2 gap-4 pt-2"></div>
+            </div>
+
+            <div id="adm-p23-list" class="grid md:grid-cols-2 gap-6"></div>
+          </div>
+
+          <!-- TAB 4: 의학칼럼 관리 -->
+          <div id="tab-columns" class="admin-panel bg-white border border-stone p-6 sm:p-8 space-y-5 text-xs">
+            <div class="flex items-center justify-between border-b border-stone pb-3">
+              <h2 class="font-serif text-xl font-semibold text-forest">의학칼럼 게시판 관리</h2>
+              <button type="button" onclick="addAdminColumn()" class="px-4 py-2 bg-forest text-cream font-medium hover:bg-moss transition">
+                + 새 의학칼럼 작성
+              </button>
+            </div>
+            <div id="adm-columns-list" class="space-y-4"></div>
+          </div>
+
+          <!-- TAB 5: 한의원 소식 관리 -->
+          <div id="tab-news" class="admin-panel bg-white border border-stone p-6 sm:p-8 space-y-5 text-xs">
+            <div class="flex items-center justify-between border-b border-stone pb-3">
+              <h2 class="font-serif text-xl font-semibold text-forest">한의원 소식 게시판 관리</h2>
+              <button type="button" onclick="addAdminNews()" class="px-4 py-2 bg-forest text-cream font-medium hover:bg-moss transition">
+                + 새 한의원 소식 작성
+              </button>
+            </div>
+            <div id="adm-news-list" class="space-y-4"></div>
+          </div>
+
+          <!-- TAB 6: 비급여 고지표 (하단 링크 전용) -->
+          <div id="tab-clinic" class="admin-panel bg-white border border-stone p-6 sm:p-8 space-y-5 text-xs">
+            <div class="flex items-center justify-between border-b border-stone pb-3">
+              <div>
+                <h2 class="font-serif text-xl font-semibold text-forest">비급여 진료비용 고지표 관리 (하단 푸터 전용)</h2>
+                <p class="text-muted mt-1">상단 내비게이션에서는 숨겨져 있으며, 홈페이지 맨 아래 푸터의 '비급여 진료비용 안내'를 통해서만 열람됩니다.</p>
+              </div>
+              <button type="button" onclick="addAdminFeeRow()" class="px-4 py-2 bg-forest text-cream font-medium hover:bg-moss transition shrink-0">
+                + 항목 추가
+              </button>
+            </div>
+            <div>
+              <label class="block text-muted mb-1">비급여 고지 상단 안내 문구</label>
+              <input type="text" id="adm-clinic-note" class="w-full px-3 py-2 bg-cream border border-stone" />
+            </div>
+            <div id="adm-fees-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- TAB 7: 진료시간 · 오시는 길 · 지도 좌표 -->
+          <div id="tab-loc" class="admin-panel bg-white border border-stone p-6 sm:p-8 space-y-6 text-xs">
+            <h2 class="font-serif text-xl font-semibold text-forest border-b border-stone pb-3">진료시간 · 주소 · 주차 · 지도 핀 좌표 관리</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-cream p-5 border border-stone space-y-3">
+                <span class="block font-semibold text-forest text-sm">진료시간 설정</span>
+                <div>
+                  <label class="block text-muted mb-1">평일 진료시간</label>
+                  <input type="text" id="adm-hours-weekday" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">평일 점심시간</label>
+                  <input type="text" id="adm-hours-weekday-lunch" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">토·일·공휴일 진료시간</label>
+                  <input type="text" id="adm-hours-weekend" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">주말·공휴일 점심 안내</label>
+                  <input type="text" id="adm-hours-weekend-lunch" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+              </div>
+
+              <div class="bg-cream p-5 border border-stone space-y-3">
+                <span class="block font-semibold text-forest text-sm">주소 · 지도 핀 좌표 · 예약 채널 설정</span>
+                <div>
+                  <label class="block text-muted mb-1">도로명 주소 (지도 자동 좌표 변환 기준)</label>
+                  <input type="text" id="adm-address" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-muted mb-1">지도 핀 위도 (Latitude)</label>
+                    <input type="text" id="adm-lat" class="w-full px-3 py-2 bg-white border border-stone font-mono" />
+                  </div>
+                  <div>
+                    <label class="block text-muted mb-1">지도 핀 경도 (Longitude)</label>
+                    <input type="text" id="adm-lng" class="w-full px-3 py-2 bg-white border border-stone font-mono" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">지하철 교통 안내</label>
+                  <input type="text" id="adm-subway" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">주차 안내 문구</label>
+                  <input type="text" id="adm-parking" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-muted mb-1">대표 전화번호</label>
+                    <input type="text" id="adm-phone" class="w-full px-3 py-2 bg-white border border-stone" />
+                  </div>
+                  <div>
+                    <label class="block text-muted mb-1">카카오톡 채널명</label>
+                    <input type="text" id="adm-kakao-name" class="w-full px-3 py-2 bg-white border border-stone" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">네이버 예약 URL</label>
+                  <input type="text" id="adm-naver-url" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">카카오톡 상담 URL</label>
+                  <input type="text" id="adm-kakao-url" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 8: 클라우드 DB(Supabase) 연동 & 비밀번호 변경 -->
+          <div id="tab-cloud" class="admin-panel bg-white border border-stone p-6 sm:p-8 space-y-6 text-xs">
+            <h2 class="font-serif text-xl font-semibold text-forest border-b border-stone pb-3">실시간 클라우드 DB(Supabase) 연동 및 보안 설정</h2>
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div class="bg-cream p-6 border border-stone space-y-4">
+                <p class="font-semibold text-forest text-sm">1. Supabase 실시간 동기화 설정 (모든 환자 기기 즉시 반영)</p>
+                <p class="text-muted leading-relaxed">
+                  현재 관리자 패널에서 저장한 내용은 이 브라우저(LocalStorage)에 즉시 반영됩니다.
+                  원장님 PC에서 수정한 내용이 <strong>다른 환자분들의 스마트폰·PC에서도 실시간으로 바뀌게 하려면</strong> 무료 Supabase 프로젝트의 URL과 Anon Key를 아래에 입력해 주세요.
+                </p>
+                <div>
+                  <label class="block text-muted mb-1">Supabase Project URL</label>
+                  <input type="text" id="adm-sb-url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div>
+                  <label class="block text-muted mb-1">Supabase Anon Public Key</label>
+                  <input type="text" id="adm-sb-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="saveCloudConfig()" class="px-4 py-2.5 bg-forest text-cream font-medium hover:bg-moss transition">
+                    클라우드 DB 연결 저장 및 동기화
+                  </button>
+                  <button type="button" onclick="resetToDefaultData()" class="px-4 py-2.5 bg-white border border-stone text-muted hover:text-red-700 transition">
+                    초기 기본값으로 복원
+                  </button>
+                </div>
+                <div class="bg-white p-4 border border-stone text-[11px] text-muted space-y-1.5">
+                  <p class="font-semibold text-forest">[Supabase SQL Editor에 1회만 실행할 테이블 생성 코드]</p>
+                  <pre class="bg-cream p-2.5 overflow-x-auto text-[10px] text-charcoal select-all">create table if not exists clinic_cms (
+  id text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table clinic_cms enable row level security;
+create policy "public read" on clinic_cms for select using (true);
+create policy "public write" on clinic_cms for all using (true) with check (true);</pre>
+                </div>
+              </div>
+
+              <div class="bg-cream p-6 border border-stone space-y-4">
+                <p class="font-semibold text-forest text-sm">2. 관리자 비밀번호 변경</p>
+                <p class="text-muted leading-relaxed">
+                  보안을 위해 초기 비밀번호(<code class="bg-white px-1">sunshine2026</code>)를 원장님 전용 비밀번호로 변경해 사용하시기 바랍니다.
+                </p>
+                <div>
+                  <label class="block text-muted mb-1">새 비밀번호 입력</label>
+                  <input type="password" id="adm-new-pw" placeholder="새 비밀번호 (4자 이상)" class="w-full px-3 py-2 bg-white border border-stone" />
+                </div>
+                <button type="button" onclick="changeAdminPassword()" class="px-4 py-2.5 bg-forest text-cream font-medium hover:bg-moss transition">
+                  비밀번호 변경 저장
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 게시글 상세 리더 모달 (의학칼럼 & 한의원 소식 공용) -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream border border-stone max-w-2xl w-full max-h-[85vh] overflow-y-auto p-7 sm:p-10 relative shadow-2xl">
+      <button type="button" onclick="closeArticle()" class="absolute top-5 right-5 text-muted hover:text-forest text-lg">✕</button>
+      <span id="modal-cat" class="text-xs font-semibold text-amberwarm"></span>
+      <h2 id="modal-title" class="font-serif text-2xl font-semibold text-forest mt-2 mb-5 leading-snug"></h2>
+      <div id="modal-body" class="text-sm text-charcoal leading-relaxed space-y-4 border-t border-stone pt-5 whitespace-pre-line"></div>
+      <div class="mt-8 pt-4 border-t border-stone flex justify-between items-center">
+        <a id="modal-naver-btn" href="https://booking.naver.com/booking/16/bizes/1775545" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 bg-forest text-cream text-xs font-medium">진료 예약하기</a>
+        <button type="button" onclick="closeArticle()" class="px-4 py-2 bg-sand text-forest text-xs font-medium">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 푸터 (하단에만 은은하게 비급여 진료비용 안내 배치) -->
+  <footer class="bg-cream border-t border-stone text-xs text-muted">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row justify-between gap-8 pb-8 border-b border-stone">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <img src="logo-mark.png" alt="햇살가득한의원"
+                 onerror="this.style.display='none';"
+                 class="h-8 w-auto object-contain" />
+            <div>
+              <p class="font-serif text-base font-medium text-walnut tracking-[0.14em]">햇살가득한의원</p>
+              <p class="font-display text-[10px] tracking-[0.2em] uppercase text-muted">SUNSHINE KOREAN MEDICINE CLINIC</p>
+            </div>
+          </div>
+          <p id="footer-info-line" class="pt-1 leading-relaxed">
+            서울 성북구 돌곶이로 75, 용호빌딩 2층 (6호선 돌곶이역 7번 출구 도보 1분 · 용호빌딩 주차 2시간 지원)<br/>
+            공동 대표원장: 임푸른솔 · 허우영 | 대표전화: 02-6952-8575
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-6 items-start">
+          <button type="button" onclick="navigateTo('about')" class="hover:text-forest">한의원 소개</button>
+          <button type="button" onclick="navigateTo('signature')" class="hover:text-forest">시그니처 치료</button>
+          <button type="button" onclick="navigateTo('columns')" class="hover:text-forest">의학칼럼</button>
+          <button type="button" onclick="navigateTo('news')" class="hover:text-forest">한의원 소식</button>
+          <a id="footer-naver-link" href="https://booking.naver.com/booking/16/bizes/1775545" target="_blank" rel="noopener noreferrer" class="hover:text-forest">네이버 예약</a>
+          <a id="footer-kakao-link" href="https://pf.kakao.com/_WxkWlG" target="_blank" rel="noopener noreferrer" class="hover:text-forest">카카오톡 채널</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-3 text-[11px] text-muted/80">
+        <p>© 2026 SUNSHINE KOREAN MEDICINE CLINIC (햇살가득한의원). All Rights Reserved.</p>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="navigateTo('noncovered')" class="hover:text-forest transition">비급여 진료비용 안내</button>
+          <span>·</span>
+          <button type="button" onclick="navigateTo('admin')" class="text-muted/60 hover:text-forest transition">관리자</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 기본 콘텐츠 데이터 모델 (SITE_DATA)
+    // =========================================================================
+    const DEFAULT_SITE_DATA = {
+      adminPassword: 'sunshine2026',
+      popup: {
+        enabled: true,
+        badge: '진료 및 예약 안내',
+        title: '평일 밤 9시 야간진료 및\n주말·공휴일 정상 진료 안내',
+        desc: '바쁜 직장인과 학생분들을 위해 평일 오전 9시부터 밤 9시까지 야간진료를 시행하며, 토·일·공휴일도 오전 9시부터 오후 2시까지 점심시간 없이 진료합니다. (우선 예약제 운영)'
+      },
+      home: {
+        heroTitle: '당장의 진통을 넘어,\n조직의 재생과 본연의\n기능을 회복합니다.',
+        heroDesc: '초음파 정밀 진단 기반 근골격 조직재생 · 관절기능 회복 클리닉',
+        heroArch: 'hero-arch.jpg',
+        philHeading: '따뜻한 시선과 객관적 진단으로\n회복의 기준을 세웁니다',
+        philosophies: [
+          {
+            num: '01',
+            title: '초음파 기반 정밀 원인 파악',
+            desc: '단순 증상 문진에 머무르지 않고 이학적 검사와 초음파 진단을 병행하여 근막·건·인대·신경의 병변 위치를 객관적으로 확인합니다.'
+          },
+          {
+            num: '02',
+            title: '조직 재생과 구조의 통합 회복',
+            desc: '가열식 화침·고주파·재생약침으로 손상 부위를 재생하고, 추나요법·페인스크램블러·재생환으로 관절 정렬과 전신 회복력을 함께 끌어올립니다.'
+          },
+          {
+            num: '03',
+            title: '2인 공동 대표원장 책임 진료',
+            desc: '임푸른솔·허우영 대표원장이 초진 검사부터 치료 계획 수립, 경과 추적까지 일관된 기준으로 세심하게 진료합니다.'
+          }
+        ]
+      },
+      about: {
+        title: '정확한 진단과 따뜻한 회복이\n만나는 곳, 햇살가득한의원',
+        desc: '햇살가득한의원은 통증과 질환으로 지친 몸과 마음에 햇살 같은 온기와 회복의 에너지를 전합니다. 단순히 일시적인 증상 완화에 그치지 않고, 정밀한 검사를 토대로 조직의 재생과 신체 균형 회복을 목표로 진료합니다.',
+        directors: [
+          {
+            name: '임푸른솔 대표원장',
+            badges: '공동 대표원장',
+            specialty: '근골격 조직재생 · 추나요법 · 스포츠 손상 클리닉',
+            img: 'doc_lim.jpg',
+            careers: '현) 햇살가득한의원 대표원장\n전) 경희명인당한의원 진료원장\n전) 김포경희한의원 진료원장\n척추신경추나의학회 정규과정 수료\n대한스포츠한의학회 팀닥터과정 수료\n한방비만학회 정규과정 수료\n대한한의학회 회원'
+          },
+          {
+            name: '허우영 대표원장',
+            badges: '공동 대표원장, 침구과 전문의',
+            specialty: '침구과 전문의 · 척추관절 통증 · 자율신경 클리닉',
+            img: 'doc_heo.jpg',
+            careers: '현) 햇살가득한의원 대표원장\n동서한방병원 침구과 전문의\n척추신경추나의학회 정규과정 수료\n대한스포츠한의학회 팀닥터과정 수료\n한방비만학회 정규과정 수료\n대한한의학회 회원'
+          }
+        ],
+        gallery: [
+          { cat: 'lobby', tag: '4 : 3 · LOBBY', title: '인포메이션 & 대기 라운지', desc: '따뜻한 조도와 차 한 잔의 여유가 있는 대기 공간', img: '' },
+          { cat: 'exam', tag: '4 : 3 · DIAGNOSIS', title: '진료실 & 초음파·옴니핏 검사존', desc: '프라이빗한 상담과 정밀 기능 검사가 이루어지는 공간', img: '' },
+          { cat: 'treat', tag: '4 : 3 · TREATMENT', title: '집중 침구 · 고주파 · 추나 치료실', desc: '편안한 자세로 조직 재생과 교정 치료를 받는 공간', img: '' }
+        ]
+      },
+      signature: {
+        pageTitle: '단일 술기를 넘어,\n회복의 전 과정을 설계하는 통합 프로그램',
+        pageDesc: '햇살가득한의원은 증상 하나만을 따로 떼어 보지 않습니다. 정밀 검사로 원인을 규명하고, 국소 조직 재생·구조 교정·신경 안정·내적 회복력 강화를 유기적으로 결합한 단계별 프로그램을 운영합니다.',
+        prog1: {
+          code: 'PROGRAM 01 · CORE',
+          shortTitle: '리제너레이션 근골격\n조직재생 · 관절기능 회복 클리닉',
+          shortDesc: '초음파 진단으로 건·인대·신경 이상을 파악하고, 가열식 화침·심부열 고주파·재생약침·추나요법·페인스크램블러·재생환을 통합 적용합니다.',
+          tags: ['초음파 정밀진단', '가열식 화침·고주파', '재생약침·추나', '햇살가득 재생환'],
+          title: '리제너레이션 근골격 조직재생 ·\n관절기능 회복 클리닉',
+          quote: '“진통은 잠시 통증을 가릴 뿐, 망가진 조직을 되돌리지 못합니다.”',
+          desc: '햇살가득한의원은 단순한 일시적 통증 감소에만 머무르지 않습니다. 이학적 검사와 근골격계 초음파 진단을 통해 근막·건·인대·신경·골격 구조의 이상을 정확히 파악하고, 손상된 국소 조직의 실질적 재생과 관절 정렬 회복, 신경계 안정, 그리고 저하된 전신 재생력까지 함께 회복시켜 관절 본연의 기능을 되찾는 통합 치료에 초점을 맞춥니다.',
+          targets: '회전근개 손상·오십견, 테니스·골프엘보, 척추협착증·디스크, 퇴행성 무릎관절염, 만성 발목염좌·족저근막염, 수술 후 기능 재활',
+          steps: [
+            {
+              step: 'STEP 01',
+              badge: '정밀 원인 진단',
+              title: '이학적 검사 +\n근골격 초음파 진단',
+              desc: '정밀 이학적 검사와 초음파 영상을 병행하여 눈으로 보이지 않는 근막, 건(힘줄), 인대, 말초신경, 골격 구조의 미세 손상과 유착 위치를 정확히 파악하고 개인별 치료 타깃을 설정합니다.',
+              footer: '타깃: 근막 · 건 · 인대 · 신경 · 골격'
+            },
+            {
+              step: 'STEP 02',
+              badge: '국소 조직 재생',
+              title: '가열식 화침 · 심부열 고주파 · 재생약침',
+              desc: '만성 유착 부위에 열 자극을 전달하는 가열식 화침, 심부 조직 콜라겐 회복을 돕는 심부열 고주파, 손상 병변에 직접 재생 인자를 공급하는 재생약침으로 국소 조직을 복원합니다.',
+              footer: '핵심: 손상된 건·인대의 실질적 재생'
+            },
+            {
+              step: 'STEP 03',
+              badge: '구조 · 신경 회복',
+              title: '추나요법 +\n페인스크램블러',
+              desc: '조직 손상을 유발한 틀어진 관절 위치를 바로잡는 추나요법으로 역학적 부하를 해소하고, 과민해진 신경계 통증 회로를 정상화하는 페인스크램블러로 신경계 기능을 회복시킵니다.',
+              footer: '핵심: 관절 정렬 교정 및 신경 안정'
+            },
+            {
+              step: 'STEP 04',
+              badge: '내적 재생력 보강',
+              title: '햇살가득\n재생환(再生丸)',
+              desc: '노화와 호르몬 감소로 인해 신체 자체의 조직 재생력이 저하되면 국소 치료만으로는 회복에 한계가 생깁니다. 햇살가득 재생환으로 저하된 전신 재생력과 대사 에너지를 보강해 재발을 막습니다.',
+              footer: '핵심: 호르몬·재생 대사 저하 보완'
+            }
+          ]
+        },
+        otherPrograms: [
+          {
+            id: 'prog-02',
+            code: 'PROGRAM 02 · AUTONOMIC NERVOUS SYSTEM',
+            shortCode: 'PROGRAM 02',
+            title: '옴니핏 자율신경 · 스트레스 밸런스 클리닉',
+            shortDesc: '옴니핏(OmniFit) 맥파·뇌파 정밀 측정으로 자율신경 균형도와 스트레스 누적도를 객관화하고, 신경 안정 및 수면 리듬 회복을 설계합니다.',
+            tags: ['옴니핏 기능검사', '자율신경 조절', '수면·피로 회복'],
+            desc: '원인 모를 두근거림, 불면, 만성 두통, 소화불량은 교감·부교감 신경의 불균형에서 비롯되는 경우가 많습니다. 옴니핏 정밀 검사를 통해 자율신경 활성도와 스트레스 지수를 수치화하고 단계별 균형 회복을 진행합니다.',
+            stepsText: 'STEP 01 | 옴니핏(OmniFit) 정밀 검사: 맥파(HRV)·뇌파 측정을 통한 자율신경 균형 및 스트레스 저항도 분석\nSTEP 02 | 신경 이완 및 순환 치료: 경추·흉추부 긴장 완화 침구치료, 고주파 심부 이완, 자율신경 약침\nSTEP 03 | 체질별 자율신경 맞춤 처방: 수면 리듬 정상화와 심신 안정을 돕는 개인별 맞춤 한약'
+          },
+          {
+            id: 'prog-03',
+            code: 'PROGRAM 03 · IMMUNITY & HORMONE RECOVERY',
+            shortCode: 'PROGRAM 03',
+            title: '면역 · 만성피로 · 호르몬 리커버리 클리닉',
+            shortDesc: '연령 증가와 만성 소모로 저하된 내적 회복력과 면역 방어 체계를 다각도로 평가하여 체질별 맞춤 보양·재생 처방을 진행합니다.',
+            tags: ['전신 회복력 평가', '심부 순환 온열', '맞춤 공진단·보약'],
+            desc: '잦은 감기와 염증, 갱년기·노화로 인한 체력 저하, 회복 탄력성 감소를 겪는 분들을 위해 기초 대사·순환 기능과 면역 방어 체계를 동시에 끌어올리는 전신 회복 프로그램입니다.',
+            stepsText: 'STEP 01 | 전신 기능 및 체질 평가: 맥진·복진·자율신경 및 체성분 분석을 통한 소모·허실 진단\nSTEP 02 | 심부 온열 및 면역 순환 요법: 심부 체온 상승 고주파와 면역 활성 약침 치료\nSTEP 03 | 맞춤 보양 · 재생 처방: 공진단, 경옥고, 햇살가득 재생환 및 개인별 맞춤 탕약'
+          }
+        ]
+      },
+      columns: [
+        {
+          date: '햇살가득한의원 의학칼럼',
+          title: '진통제나 단순 물리치료로 낫지 않는 만성 건·인대 통증, 왜 ‘조직 재생’이 필요할까?',
+          summary: '혈류 공급이 적은 힘줄과 인대는 염증만 가라앉혀서는 다시 부하를 받을 때 쉽게 재발합니다. 초음파 진단과 재생 치료의 원리를 설명합니다.',
+          body: '근육과 달리 건(힘줄)과 인대는 혈관 분포가 적어 한 번 미세 손상이나 퇴행성 변화가 시작되면 자연 치유 속도가 매우 느립니다. 진통소염제나 단순 표층 물리치료는 일시적으로 통증 신호를 줄여줄 수 있으나, 약해진 조직 자체를 튼튼하게 되돌리지는 못합니다.\n\n햇살가득한의원은 이학적 검사와 근골격 초음파 진단을 통해 병변의 정확한 위치와 깊이를 파악한 뒤, 가열식 화침·심부열 고주파·재생약침으로 국소 조직의 재생 반응을 유도하고 추나요법과 페인스크램블러로 관절 정렬과 신경계 과민도를 함께 안정시킵니다.'
+        },
+        {
+          date: '햇살가득한의원 의학칼럼',
+          title: '나이가 들수록 회복 속도가 느려지는 이유: 호르몬 저하와 전신 재생력 관리',
+          summary: '국소 시술만큼이나 중요한 것이 몸속에서 조직을 복구하는 내적 대사 에너지입니다. 햇살가득 재생환의 배합 원리를 소개합니다.',
+          body: '같은 시술을 받더라도 어떤 분은 빠르게 회복되는 반면, 어떤 분은 회복이 더디게 진행됩니다. 이는 노화와 만성 피로 누적에 따라 조직 복구에 관여하는 내분비·호르몬 대사와 전신 재생 탄력성이 저하되었기 때문입니다.\n\n햇살가득한의원의 재생환(再生丸)은 국소 치료의 효과가 온전히 자리 잡을 수 있도록 저하된 전신 재생력과 골·건·인대 영양 대사를 보강하여 근본적인 회복 토대를 마련합니다.'
+        }
+      ],
+      news: [
+        {
+          date: '진료 안내',
+          title: '햇살가득한의원 평일 야간진료(21시) 및 주말·공휴일 정상 진료 안내',
+          summary: '평일 오전 9시~오후 9시 야간진료, 토·일·공휴일 오전 9시~오후 2시 점심시간 없이 우선 예약제로 운영됩니다.',
+          body: '• 평일 진료: 오전 09:00 – 오후 21:00 (점심시간 13:00 – 14:00)\n• 토·일·공휴일 진료: 오전 09:00 – 오후 14:00 (점심시간 없이 진료 / 우선 예약제)\n• 예약 문의: 네이버 예약, 카카오톡(@햇살가득한의원) 또는 대표전화 02-6952-8575'
+        },
+        {
+          date: '원내 안내',
+          title: '오시는 길 및 용호빌딩 주차장(2시간 무료) 이용 안내',
+          summary: '6호선 돌곶이역 7번 출구 도보 1분 거리에 위치해 있으며, 건물 옆 용호빌딩 주차장 2시간 무료 주차를 지원합니다.',
+          body: '• 위치: 서울 성북구 돌곶이로 75, 용호빌딩 2층 (6호선 돌곶이역 7번 출구 직진 도보 1분)\n• 주차 지원: 건물 옆 용호빌딩 주차장 이용 시 2시간 무료 주차를 지원해 드립니다. (진료 후 데스크에서 차량번호 등록)'
+        }
+      ],
+      clinic: {
+        feeNote: '* 의료법 제45조 및 동법 시행규칙 제42조의2에 의거하여 본원의 비급여 진료비용을 고지합니다. 치료 부위, 용량, 약재 구성 및 치료 횟수에 따라 금액 구간 내에서 상이할 수 있으며, 진료 전 충분한 설명 후 동의를 거쳐 진행합니다.',
+        fees: [
+          { category: '한방시술', name: '약침술 (경혈·재생약침)', price: '30,000원 ~ 100,000원', note: '부위 수 및 약침 용량에 따라 상이' },
+          { category: '한방시술', name: '가열식 화침 · 도침술', price: '30,000원 ~ 80,000원', note: '시술 부위 및 난이도에 따라 상이' },
+          { category: '한방물리', name: '심부열 고주파 치료', price: '30,000원 ~ 70,000원', note: '치료 시간 및 부위에 따라 상이' },
+          { category: '한방물리', name: '페인스크램블러', price: '50,000원 ~ 100,000원', note: '1회 치료 기준' },
+          { category: '추나요법', name: '비급여 추나요법 (급여 횟수 초과 등)', price: '30,000원 ~ 60,000원', note: '단순·복잡 추나 구분에 따라 상이' },
+          { category: '기능검사', name: '자율신경 · 뇌파 기능검사', price: '20,000원 ~ 40,000원', note: '1회 검사 및 결과 상담 포함' },
+          { category: '한약처방', name: '맞춤 탕약 · 환약 (보약 · 치료 처방)', price: '100,000원 ~ 600,000원', note: '처방 기간, 제형 및 약재 구성에 따라 상이' },
+          { category: '제증명', name: '일반진단서', price: '20,000원', note: '보건복지부 상한액 고시 기준' },
+          { category: '제증명', name: '소견서 / 진료확인서 / 통원확인서', price: '3,000원 ~ 10,000원', note: '서류 종류에 따라 상이 (진료기록 사본 1,000원)' }
+        ]
+      },
+      location: {
+        hoursWeekday: '09:00 – 21:00',
+        hoursWeekdayLunch: '13:00 – 14:00',
+        hoursWeekend: '09:00 – 14:00',
+        hoursWeekendLunch: '점심시간 없이 진료',
+        address: '서울 성북구 돌곶이로 75, 용호빌딩 2층',
+        lat: 37.609665,
+        lng: 127.056382,
+        subway: '6호선 돌곶이역 7번 출구 도보 1분 (용호빌딩 2층)',
+        parking: '건물 옆 용호빌딩 주차장 2시간 무료 주차 지원 (데스크 차량번호 등록)',
+        phone: '02-6952-8575',
+        kakaoName: '@햇살가득한의원',
+        naverUrl: 'https://booking.naver.com/booking/16/bizes/1775545',
+        kakaoUrl: 'https://pf.kakao.com/_WxkWlG'
+      }
+    };
+
+    let SITE_DATA = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+    const LOCAL_STORAGE_KEY = 'sunshine_kmc_site_data_v5';
+    const CLOUD_CFG_KEY = 'sunshine_kmc_supabase_cfg_v1';
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function deepMerge(target, source) {
+      for (const key in source) {
+        if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
+          if (!target[key]) target[key] = {};
+          deepMerge(target[key], source[key]);
+        } else {
+          target[key] = source[key];
+        }
+      }
+      return target;
+    }
+
+    // =========================================================================
+    // 2. 데이터 로드 및 전체 화면 렌더링
+    // =========================================================================
+    async function loadSiteData() {
+      try {
+        const savedLocal = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (savedLocal) {
+          SITE_DATA = deepMerge(JSON.parse(JSON.stringify(DEFAULT_SITE_DATA)), JSON.parse(savedLocal));
+        }
+      } catch (e) {
+        console.warn('Local load error:', e);
+      }
+
+      renderAllSections();
+
+      try {
+        const cfgRaw = localStorage.getItem(CLOUD_CFG_KEY);
+        if (cfgRaw) {
+          const cfg = JSON.parse(cfgRaw);
+          if (cfg.url && cfg.key) {
+            const res = await fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/clinic_cms?id=eq.main&select=payload', {
+              headers: {
+                'apikey': cfg.key,
+                'Authorization': 'Bearer ' + cfg.key
+              }
+            });
+            if (res.ok) {
+              const rows = await res.json();
+              if (rows && rows.length > 0 && rows[0].payload) {
+                SITE_DATA = deepMerge(JSON.parse(JSON.stringify(DEFAULT_SITE_DATA)), rows[0].payload);
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(SITE_DATA));
+                renderAllSections();
+                const badge = document.getElementById('db-status-badge');
+                if (badge) badge.innerText = 'Supabase 실시간 클라우드 동기화 활성';
+              }
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Cloud sync skipped:', e);
+      }
+    }
+
+    function renderAllSections() {
+      // 팝업
+      const popup = document.getElementById('notice-popup');
+      const hideUntil = Number(localStorage.getItem('sunshine_popup_hide_until') || 0);
+      if (popup) {
+        if (!SITE_DATA.popup.enabled || Date.now() < hideUntil) {
+          popup.style.display = 'none';
+        } else {
+          popup.style.display = 'block';
+        }
+      }
+      document.getElementById('popup-badge').innerText = SITE_DATA.popup.badge;
+      document.getElementById('popup-title').innerText = SITE_DATA.popup.title;
+      document.getElementById('popup-desc').innerText = SITE_DATA.popup.desc;
+
+      // 공통 링크/연락처
+      const loc = SITE_DATA.location;
+      ['popup-naver-link', 'header-naver-btn', 'float-naver', 'res-naver-btn', 'modal-naver-btn', 'sig-naver-btn', 'footer-naver-link'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.href = loc.naverUrl;
+      });
+      ['popup-kakao-link', 'float-kakao', 'res-kakao-btn', 'footer-kakao-link'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.href = loc.kakaoUrl;
+      });
+      document.getElementById('float-kakao-label').innerText = '카톡 ' + loc.kakaoName;
+      document.getElementById('res-kakao-btn').innerText = '카카오톡 채널 상담 (' + loc.kakaoName + ') →';
+      document.getElementById('float-phone').href = 'tel:' + loc.phone;
+      document.getElementById('float-phone-label').innerText = loc.phone;
+      document.getElementById('home-banner-tel').href = 'tel:' + loc.phone;
+      document.getElementById('home-banner-tel').innerText = '전화 문의 ' + loc.phone;
+      document.getElementById('res-tel-btn').href = 'tel:' + loc.phone;
+      document.getElementById('res-tel-btn').innerText = '전화 상담 및 예약 · ' + loc.phone;
+
+      // 홈 히어로
+      document.getElementById('home-hero-title').innerText = SITE_DATA.home.heroTitle;
+      document.getElementById('home-hero-desc').innerText = SITE_DATA.home.heroDesc;
+      const archImg = document.getElementById('home-hero-arch-img');
+      const archFallback = document.getElementById('home-hero-arch-fallback');
+      if (archImg) {
+        const archSrc = (SITE_DATA.home.heroArch || 'hero-arch.jpg').trim();
+        archImg.classList.remove('hidden');
+        if (archFallback) archFallback.classList.add('hidden');
+        archImg.src = archSrc;
+      }
+
+      const endWeekday = (loc.hoursWeekday.split('–')[1] || '21:00').trim();
+      const shortSubway = loc.subway.split('(')[0].replace('6호선 ', '').trim();
+      document.getElementById('home-quick-line').innerText = shortSubway + ' · 평일 ' + endWeekday + ' 야간 · 주말/공휴일 진료';
+
+      // 홈 진료철학
+      document.getElementById('home-phil-heading').innerText = SITE_DATA.home.philHeading;
+      document.getElementById('home-phil-cards').innerHTML = SITE_DATA.home.philosophies.map(function (p) {
+        return '<div class="bg-white p-7 border border-stone">' +
+          '<span class="font-display text-2xl text-amberwarm font-semibold">' + escapeHtml(p.num) + '</span>' +
+          '<h3 class="font-serif text-lg font-semibold text-forest mt-3 mb-2">' + escapeHtml(p.title) + '</h3>' +
+          '<p class="text-xs sm:text-sm text-muted leading-relaxed">' + escapeHtml(p.desc) + '</p>' +
+        '</div>';
+      }).join('');
+
+      // 홈 시그니처 요약
+      const p1 = SITE_DATA.signature.prog1;
+      const others = SITE_DATA.signature.otherPrograms;
+      const p1Card = '<div onclick="navigateTo(\'signature\', \'prog-01\')" class="cursor-pointer group bg-white border border-stone p-7 hover:border-forest transition flex flex-col justify-between">' +
+        '<div>' +
+          '<div class="flex items-center justify-between mb-4">' +
+            '<span class="text-[11px] font-semibold tracking-wider text-amberwarm uppercase">' + escapeHtml(p1.code) + '</span>' +
+            '<span class="text-xs text-muted group-hover:translate-x-1 transition">상세 보기 →</span>' +
+          '</div>' +
+          '<h3 class="font-serif text-xl font-semibold text-forest mb-3 whitespace-pre-line">' + escapeHtml(p1.shortTitle) + '</h3>' +
+          '<p class="text-xs text-muted leading-relaxed mb-5">' + escapeHtml(p1.shortDesc) + '</p>' +
+        '</div>' +
+        '<div class="pt-4 border-t border-stone/70 flex flex-wrap gap-1.5">' +
+          p1.tags.map(function (t) { return '<span class="px-2.5 py-1 bg-cream text-[11px] text-forest">' + escapeHtml(t) + '</span>'; }).join('') +
+        '</div>' +
+      '</div>';
+
+      const otherCards = others.map(function (op) {
+        return '<div onclick="navigateTo(\'signature\', \'' + escapeHtml(op.id) + '\')" class="cursor-pointer group bg-white border border-stone p-7 hover:border-forest transition flex flex-col justify-between">' +
+          '<div>' +
+            '<div class="flex items-center justify-between mb-4">' +
+              '<span class="text-[11px] font-semibold tracking-wider text-amberwarm uppercase">' + escapeHtml(op.shortCode) + '</span>' +
+              '<span class="text-xs text-muted group-hover:translate-x-1 transition">상세 보기 →</span>' +
+            '</div>' +
+            '<h3 class="font-serif text-xl font-semibold text-forest mb-3 whitespace-pre-line">' + escapeHtml(op.title) + '</h3>' +
+            '<p class="text-xs text-muted leading-relaxed mb-5">' + escapeHtml(op.shortDesc) + '</p>' +
+          '</div>' +
+          '<div class="pt-4 border-t border-stone/70 flex flex-wrap gap-1.5">' +
+            op.tags.map(function (t) { return '<span class="px-2.5 py-1 bg-cream text-[11px] text-forest">' + escapeHtml(t) + '</span>'; }).join('') +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('home-sig-summary-grid').innerHTML = p1Card + otherCards;
+
+      // 진료시간 & 오시는 길
+      document.getElementById('home-banner-loc').innerText = loc.address + '\n' + loc.subway + ' · ' + loc.parking.split('(')[0].trim();
+      document.getElementById('hours-weekday').innerText = loc.hoursWeekday;
+      document.getElementById('hours-weekday-lunch').innerText = loc.hoursWeekdayLunch;
+      document.getElementById('hours-weekend').innerText = loc.hoursWeekend;
+      document.getElementById('hours-weekend-lunch').innerText = loc.hoursWeekendLunch;
+
+      document.getElementById('res-weekday').innerText = loc.hoursWeekday + ' (야간진료)';
+      document.getElementById('res-weekday-lunch').innerText = loc.hoursWeekdayLunch;
+      document.getElementById('res-weekend').innerText = loc.hoursWeekend;
+      document.getElementById('res-weekend-lunch').innerText = loc.hoursWeekendLunch;
+      document.getElementById('res-address-bar').innerText = loc.address;
+      document.getElementById('fallback-address').innerText = loc.address;
+      document.getElementById('fallback-desc').innerText = loc.subway + ' · ' + loc.parking;
+      document.getElementById('res-subway').innerHTML = '<strong>지하철:</strong> ' + escapeHtml(loc.subway);
+      document.getElementById('res-parking').innerHTML = '<strong>주차 안내:</strong> ' + escapeHtml(loc.parking);
+      document.getElementById('footer-info-line').innerHTML = escapeHtml(loc.address) + ' (' + escapeHtml(loc.subway) + ' · ' + escapeHtml(loc.parking.split('(')[0].trim()) + ')<br/>공동 대표원장: 임푸른솔 · 허우영 | 대표전화: ' + escapeHtml(loc.phone);
+
+      // 한의원 소개 & 대표원장
+      document.getElementById('about-title').innerText = SITE_DATA.about.title;
+      document.getElementById('about-desc').innerText = SITE_DATA.about.desc;
+      document.getElementById('directors-grid').innerHTML = SITE_DATA.about.directors.map(function (d) {
+        const badgesHtml = d.badges.split(',').map(function (b, i) {
+          const trimB = b.trim();
+          if (!trimB) return '';
+          return i === 0
+            ? '<span class="inline-block px-2.5 py-0.5 bg-sand text-amberwarm text-[11px] font-semibold">' + escapeHtml(trimB) + '</span>'
+            : '<span class="inline-block px-2.5 py-0.5 bg-forest text-cream text-[11px] font-medium">' + escapeHtml(trimB) + '</span>';
+        }).join('');
+        const careerLines = d.careers.split('\n').map(function (line) { return line.trim(); }).filter(Boolean);
+        return '<div class="bg-white border border-stone p-7 sm:p-9">' +
+          '<div class="grid sm:grid-cols-12 gap-6 items-start">' +
+            '<div class="sm:col-span-5">' +
+              '<div class="aspect-[3/4] w-full bg-[#1C2127] border border-stone overflow-hidden relative flex flex-col items-center justify-center p-4 text-center">' +
+                '<img src="' + escapeHtml(d.img) + '" alt="' + escapeHtml(d.name) + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" class="w-full h-full object-cover object-top absolute inset-0" />' +
+                '<div class="w-full h-full flex flex-col items-center justify-center text-cream/90">' +
+                  '<svg class="w-24 h-24 text-amberwarm/80 mb-3" viewBox="0 0 120 120" fill="none">' +
+                    '<circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>' +
+                    '<circle cx="60" cy="44" r="18" stroke="currentColor" stroke-width="1.5"/>' +
+                    '<path d="M28 98C28 79 42 68 60 68C78 68 92 79 92 98" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+                    '<path d="M52 70L60 84L68 70" stroke="currentColor" stroke-width="1.2"/>' +
+                  '</svg>' +
+                  '<span class="font-serif text-sm font-medium tracking-wide">' + escapeHtml(d.name) + '</span>' +
+                  '<span class="text-[10px] text-cream/50 mt-1">3:4 프로필 사진 영역</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="sm:col-span-7 space-y-4">' +
+              '<div>' +
+                '<div class="flex flex-wrap gap-1.5 mb-2">' + badgesHtml + '</div>' +
+                '<h3 class="font-serif text-2xl font-semibold text-forest">' + escapeHtml(d.name) + '</h3>' +
+                '<p class="text-xs text-muted mt-1">' + escapeHtml(d.specialty) + '</p>' +
+              '</div>' +
+              '<ul class="space-y-2 text-xs sm:text-[13px] text-charcoal border-t border-stone pt-4">' +
+                careerLines.map(function (c, idx) {
+                  const isBold = idx === 0 || c.indexOf('전문의') !== -1;
+                  return '<li class="flex items-start gap-2">' +
+                    '<span class="text-amberwarm ' + (idx < 2 ? 'font-bold' : '') + '">·</span>' +
+                    '<span class="' + (isBold ? 'font-semibold text-forest' : '') + '">' + escapeHtml(c) + '</span>' +
+                  '</li>';
+                }).join('') +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      // 갤러리
+      document.getElementById('gallery-grid').innerHTML = SITE_DATA.about.gallery.map(function (g) {
+        return '<div data-gal="' + escapeHtml(g.cat) + '" class="gal-item photo-placeholder aspect-[4/3] p-6 flex flex-col justify-end">' +
+          (g.img ? '<img src="' + escapeHtml(g.img) + '" alt="' + escapeHtml(g.title) + '" class="w-full h-full object-cover absolute inset-0" />' : '') +
+          '<div class="relative z-10 ' + (g.img ? 'bg-cream/90 p-3' : '') + '">' +
+            '<span class="text-[10px] tracking-widest text-amberwarm uppercase">' + escapeHtml(g.tag) + '</span>' +
+            '<p class="font-serif text-base font-semibold text-forest">' + escapeHtml(g.title) + '</p>' +
+            '<p class="text-[11px] text-muted mt-1">' + escapeHtml(g.desc) + '</p>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      // 시그니처 페이지
+      document.getElementById('sig-page-title').innerText = SITE_DATA.signature.pageTitle;
+      document.getElementById('sig-page-desc').innerText = SITE_DATA.signature.pageDesc;
+      document.getElementById('p1-title').innerText = p1.title;
+      document.getElementById('p1-quote').innerText = p1.quote;
+      document.getElementById('p1-desc').innerText = p1.desc;
+      document.getElementById('p1-targets').innerText = p1.targets;
+      document.getElementById('p1-steps-grid').innerHTML = p1.steps.map(function (s, idx) {
+        const isLast = idx === p1.steps.length - 1;
+        return '<div class="' + (isLast ? 'bg-forest text-cream' : 'bg-cream text-charcoal') + ' border border-stone p-6 flex flex-col justify-between">' +
+          '<div>' +
+            '<div class="flex items-center justify-between mb-3">' +
+              '<span class="font-display text-lg font-semibold text-amberwarm">' + escapeHtml(s.step) + '</span>' +
+              '<span class="text-[11px] px-2 py-0.5 ' + (isLast ? 'bg-moss text-cream/90' : 'bg-white border border-stone text-muted') + '">' + escapeHtml(s.badge) + '</span>' +
+            '</div>' +
+            '<h3 class="font-serif text-lg font-semibold ' + (isLast ? 'text-white' : 'text-forest') + ' mb-2.5 whitespace-pre-line">' + escapeHtml(s.title) + '</h3>' +
+            '<p class="text-xs ' + (isLast ? 'text-cream/80' : 'text-muted') + ' leading-relaxed">' + escapeHtml(s.desc) + '</p>' +
+          '</div>' +
+          '<div class="mt-4 pt-3 border-t ' + (isLast ? 'border-cream/15 text-amberwarm' : 'border-stone/60 text-forest') + ' text-[11px] font-medium">' +
+            escapeHtml(s.footer) +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('prog-02-03-grid').innerHTML = others.map(function (op) {
+        const lines = op.stepsText.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+        return '<div id="' + escapeHtml(op.id) + '" class="bg-white border border-stone p-8 scroll-mt-28">' +
+          '<span class="inline-block px-3 py-1 bg-sand text-amberwarm text-xs font-semibold tracking-wider mb-3">' + escapeHtml(op.code) + '</span>' +
+          '<h2 class="font-serif text-2xl font-semibold text-forest mb-3 whitespace-pre-line">' + escapeHtml(op.title) + '</h2>' +
+          '<p class="text-xs sm:text-sm text-muted leading-relaxed mb-6">' + escapeHtml(op.desc) + '</p>' +
+          '<div class="space-y-3 text-xs border-t border-stone pt-5">' +
+            lines.map(function (line) {
+              const parts = line.split('|');
+              const stepHead = parts[0] ? parts[0].trim() : '';
+              const stepBody = parts.slice(1).join('|').trim();
+              return '<div class="flex gap-3">' +
+                '<span class="font-semibold text-amberwarm w-16 shrink-0">' + escapeHtml(stepHead) + '</span>' +
+                '<span class="text-charcoal">' + escapeHtml(stepBody || line) + '</span>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      // 의학칼럼 (소분류 없는 단일 게시판)
+      document.getElementById('columns-grid').innerHTML = SITE_DATA.columns.map(function (col, idx) {
+        return '<article onclick="openBoardItem(\'columns\', ' + idx + ')" class="cursor-pointer bg-white border border-stone p-7 hover:border-forest transition flex flex-col justify-between">' +
+          '<div>' +
+            '<span class="text-[11px] font-semibold text-amberwarm">' + escapeHtml(col.date || '의학칼럼') + '</span>' +
+            '<h3 class="font-serif text-lg font-semibold text-forest mt-2 mb-3 leading-snug">' + escapeHtml(col.title) + '</h3>' +
+            '<p class="text-xs text-muted leading-relaxed">' + escapeHtml(col.summary) + '</p>' +
+          '</div>' +
+          '<p class="text-[11px] text-muted mt-6 pt-3 border-t border-stone/60">칼럼 전체 읽기 →</p>' +
+        '</article>';
+      }).join('');
+
+      // 한의원 소식 (독립 게시판)
+      document.getElementById('news-grid').innerHTML = SITE_DATA.news.map(function (item, idx) {
+        return '<article onclick="openBoardItem(\'news\', ' + idx + ')" class="cursor-pointer bg-white border border-stone p-7 hover:border-forest transition flex flex-col justify-between">' +
+          '<div>' +
+            '<span class="text-[11px] font-semibold text-forest">' + escapeHtml(item.date || '한의원 소식') + '</span>' +
+            '<h3 class="font-serif text-lg font-semibold text-forest mt-2 mb-3 leading-snug">' + escapeHtml(item.title) + '</h3>' +
+            '<p class="text-xs text-muted leading-relaxed">' + escapeHtml(item.summary) + '</p>' +
+          '</div>' +
+          '<p class="text-[11px] text-muted mt-6 pt-3 border-t border-stone/60">소식 자세히 보기 →</p>' +
+        '</article>';
+      }).join('');
+
+      // 비급여 고지표 (하단 전용 페이지)
+      document.getElementById('clinic-fee-note').innerText = SITE_DATA.clinic.feeNote;
+      document.getElementById('fee-tbody').innerHTML = SITE_DATA.clinic.fees.map(function (f) {
+        return '<tr>' +
+          '<td class="py-3 px-4 text-muted">' + escapeHtml(f.category) + '</td>' +
+          '<td class="py-3 px-4 font-medium">' + escapeHtml(f.name) + '</td>' +
+          '<td class="py-3 px-4 font-semibold text-forest">' + escapeHtml(f.price) + '</td>' +
+          '<td class="py-3 px-4 text-xs text-muted">' + escapeHtml(f.note) + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3. 내비게이션 & 모달 인터랙션
+    // =========================================================================
+    function navigateTo(pageId, targetElementId) {
+      document.querySelectorAll('.page-section').forEach(function (sec) {
+        sec.classList.remove('active');
+      });
+      const targetPage = document.getElementById('page-' + pageId);
+      if (targetPage) targetPage.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(function (link) {
+        link.classList.toggle('active', link.getAttribute('data-nav') === pageId);
+      });
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+
+      if (pageId === 'reservation') {
+        setTimeout(initNaverMap, 120);
+      }
+
+      if (targetElementId) {
+        setTimeout(function () { scrollToElement(targetElementId); }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function scrollToElement(elId) {
+      const el = document.getElementById(elId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function closePopup(hideToday) {
+      if (hideToday) {
+        const expiry = Date.now() + 24 * 60 * 60 * 1000;
+        localStorage.setItem('sunshine_popup_hide_until', String(expiry));
+      }
+      const popup = document.getElementById('notice-popup');
+      if (popup) popup.style.display = 'none';
+    }
+
+    function filterGallery(category, btn) {
+      document.querySelectorAll('.gal-btn').forEach(function (b) {
+        b.className = 'gal-btn px-3.5 py-1.5 bg-white border border-stone text-muted hover:text-forest';
+      });
+      btn.className = 'gal-btn px-3.5 py-1.5 bg-forest text-cream';
+      document.querySelectorAll('.gal-item').forEach(function (item) {
+        item.style.display = (category === 'all' || item.getAttribute('data-gal') === category) ? 'flex' : 'none';
+      });
+    }
+
+    function openBoardItem(type, idx) {
+      const list = type === 'columns' ? SITE_DATA.columns : SITE_DATA.news;
+      const data = list && list[idx];
+      if (!data) return;
+      document.getElementById('modal-cat').innerText = data.date || (type === 'columns' ? '의학칼럼' : '한의원 소식');
+      document.getElementById('modal-title').innerText = data.title;
+      document.getElementById('modal-body').innerText = data.body;
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function closeArticle() {
+      document.getElementById('article-modal').classList.add('hidden');
+    }
+
+    function copyAddress() {
+      const addr = SITE_DATA.location.address;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(addr).then(function () { alert('주소가 복사되었습니다: ' + addr); });
+      } else {
+        prompt('아래 주소를 복사해 주세요:', addr);
+      }
+    }
+
+    // =========================================================================
+    // 4. 네이버 지도 초기화 (Client ID: 9pwaoug3c9 + 도로명 주소 Geocoding 정밀 좌표)
+    // =========================================================================
+    let clinicMap = null;
+    let clinicMarker = null;
+    let clinicInfoWindow = null;
+
+    window.navermap_authFailure = function () {
+      const fb = document.getElementById('map-fallback');
+      if (fb) fb.classList.remove('hidden');
+    };
+
+    function createMapAt(lat, lng) {
+      const position = new naver.maps.LatLng(lat, lng);
+      clinicMap = new naver.maps.Map('naver-map', {
+        center: position,
+        zoom: 17,
+        zoomControl: true,
+        zoomControlOptions: { position: naver.maps.Position.TOP_LEFT }
+      });
+
+      clinicMarker = new naver.maps.Marker({
+        position: position,
+        map: clinicMap,
+        title: '햇살가득한의원'
+      });
+
+      clinicInfoWindow = new naver.maps.InfoWindow({
+        content: '<div style="padding:12px 14px;min-width:215px;background:#fff;border:1px solid #E4DFD5;font-family:\'Noto Sans KR\',sans-serif;box-shadow:0 4px 12px rgba(0,0,0,0.08);">' +
+          '<div style="font-weight:700;font-size:13px;color:#1F2A24;margin-bottom:4px;">햇살가득한의원</div>' +
+          '<div style="font-size:11px;color:#6E6B65;line-height:1.45;">' +
+            escapeHtml(SITE_DATA.location.address) + '<br/>' +
+            '<span style="color:#A36247;font-weight:600;">돌곶이역 7번 출구 도보 1분 · 2시간 주차</span>' +
+          '</div>' +
+        '</div>',
+        borderWidth: 0,
+        backgroundColor: 'transparent',
+        anchorSize: new naver.maps.Size(10, 10)
+      });
+
+      clinicInfoWindow.open(clinicMap, clinicMarker);
+      naver.maps.Event.addListener(clinicMarker, 'click', function () {
+        if (clinicInfoWindow.getMap()) clinicInfoWindow.close();
+        else clinicInfoWindow.open(clinicMap, clinicMarker);
+      });
+    }
+
+    function initNaverMap() {
+      const mapEl = document.getElementById('naver-map');
+      const fbEl = document.getElementById('map-fallback');
+      if (!mapEl) return;
+
+      if (typeof naver === 'undefined' || !naver.maps) {
+        if (fbEl) fbEl.classList.remove('hidden');
+        return;
+      }
+
+      if (clinicMap) {
+        naver.maps.Event.trigger(clinicMap, 'resize');
+        resetMapCenter();
+        return;
+      }
+
+      const fallbackLat = Number(SITE_DATA.location.lat) || 37.609665;
+      const fallbackLng = Number(SITE_DATA.location.lng) || 127.056382;
+
+      try {
+        if (naver.maps.Service && typeof naver.maps.Service.geocode === 'function') {
+          naver.maps.Service.geocode({ query: SITE_DATA.location.address }, function (status, response) {
+            if (status === naver.maps.Service.Status.OK && response.v2 && response.v2.addresses && response.v2.addresses.length > 0) {
+              const item = response.v2.addresses[0];
+              const exactLat = parseFloat(item.y);
+              const exactLng = parseFloat(item.x);
+              SITE_DATA.location.lat = exactLat;
+              SITE_DATA.location.lng = exactLng;
+              createMapAt(exactLat, exactLng);
+            } else {
+              createMapAt(fallbackLat, fallbackLng);
+            }
+          });
+        } else {
+          createMapAt(fallbackLat, fallbackLng);
+        }
+      } catch (e) {
+        if (fbEl) fbEl.classList.remove('hidden');
+      }
+    }
+
+    function resetMapCenter() {
+      if (clinicMap && typeof naver !== 'undefined' && naver.maps) {
+        const lat = Number(SITE_DATA.location.lat) || 37.609665;
+        const lng = Number(SITE_DATA.location.lng) || 127.056382;
+        const pos = new naver.maps.LatLng(lat, lng);
+        clinicMap.setCenter(pos);
+        clinicMap.setZoom(17);
+        if (clinicMarker) clinicMarker.setPosition(pos);
+      }
+    }
+
+    // =========================================================================
+    // 5. 관리자 CMS 로직 (#admin)
+    // =========================================================================
+    function loginAdmin() {
+      const inputPw = document.getElementById('admin-pw-input').value;
+      if (inputPw === SITE_DATA.adminPassword) {
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        populateAdminForms();
+      } else {
+        alert('비밀번호가 일치하지 않습니다.');
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-login-box').classList.remove('hidden');
+      document.getElementById('admin-pw-input').value = '';
+      navigateTo('home');
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.admin-tab').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.admin-panel').forEach(function (p) { p.classList.remove('active'); });
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function populateAdminForms() {
+      document.getElementById('adm-popup-enabled').checked = !!SITE_DATA.popup.enabled;
+      document.getElementById('adm-popup-badge').value = SITE_DATA.popup.badge;
+      document.getElementById('adm-popup-title').value = SITE_DATA.popup.title;
+      document.getElementById('adm-popup-desc').value = SITE_DATA.popup.desc;
+      document.getElementById('adm-hero-title').value = SITE_DATA.home.heroTitle;
+      document.getElementById('adm-hero-desc').value = SITE_DATA.home.heroDesc;
+      document.getElementById('adm-hero-arch').value = SITE_DATA.home.heroArch || 'hero-arch.jpg';
+      document.getElementById('adm-phil-heading').value = SITE_DATA.home.philHeading;
+
+      document.getElementById('adm-phil-list').innerHTML = SITE_DATA.home.philosophies.map(function (p, i) {
+        return '<div class="bg-white p-4 border border-stone space-y-2">' +
+          '<p class="font-semibold text-amberwarm">철학 카드 ' + escapeHtml(p.num) + '</p>' +
+          '<input type="text" id="adm-phil-title-' + i + '" value="' + escapeHtml(p.title) + '" class="w-full px-2.5 py-1.5 border border-stone" />' +
+          '<textarea id="adm-phil-desc-' + i + '" rows="3" class="w-full px-2.5 py-1.5 border border-stone">' + escapeHtml(p.desc) + '</textarea>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('adm-about-title').value = SITE_DATA.about.title;
+      document.getElementById('adm-about-desc').value = SITE_DATA.about.desc;
+      document.getElementById('adm-directors-list').innerHTML = SITE_DATA.about.directors.map(function (d, i) {
+        return '<div class="bg-cream p-5 border border-stone space-y-3">' +
+          '<p class="font-semibold text-forest text-sm">대표원장 ' + (i + 1) + ' 정보</p>' +
+          '<div>' +
+            '<label class="block text-muted mb-1">성함 및 직함</label>' +
+            '<input type="text" id="adm-dir-name-' + i + '" value="' + escapeHtml(d.name) + '" class="w-full px-3 py-2 bg-white border border-stone" />' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-muted mb-1">배지 (쉼표로 구분)</label>' +
+            '<input type="text" id="adm-dir-badges-' + i + '" value="' + escapeHtml(d.badges) + '" class="w-full px-3 py-2 bg-white border border-stone" />' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-muted mb-1">전문 진료 분야 한 줄 요약</label>' +
+            '<input type="text" id="adm-dir-spec-' + i + '" value="' + escapeHtml(d.specialty) + '" class="w-full px-3 py-2 bg-white border border-stone" />' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-muted mb-1">프로필 사진/일러스트 (파일명 또는 직접 업로드)</label>' +
+            '<div class="flex gap-2">' +
+              '<input type="text" id="adm-dir-img-' + i + '" value="' + escapeHtml(d.img) + '" class="flex-1 px-3 py-2 bg-white border border-stone" />' +
+              '<label class="px-3 py-2 bg-forest text-cream cursor-pointer shrink-0">파일 선택' +
+                '<input type="file" accept="image/*" onchange="handleImageUpload(event, \'adm-dir-img-' + i + '\')" class="hidden" />' +
+              '</label>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-muted mb-1">약력 (한 줄에 한 항목씩 입력)</label>' +
+            '<textarea id="adm-dir-careers-' + i + '" rows="7" class="w-full px-3 py-2 bg-white border border-stone">' + escapeHtml(d.careers) + '</textarea>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('adm-sig-title').value = SITE_DATA.signature.pageTitle;
+      document.getElementById('adm-sig-desc').value = SITE_DATA.signature.pageDesc;
+      const p1 = SITE_DATA.signature.prog1;
+      document.getElementById('adm-p1-title').value = p1.title;
+      document.getElementById('adm-p1-quote').value = p1.quote;
+      document.getElementById('adm-p1-desc').value = p1.desc;
+      document.getElementById('adm-p1-targets').value = p1.targets;
+
+      document.getElementById('adm-p1-steps').innerHTML = p1.steps.map(function (s, i) {
+        return '<div class="bg-white p-4 border border-stone space-y-2">' +
+          '<div class="flex gap-2">' +
+            '<input type="text" id="adm-p1-s-step-' + i + '" value="' + escapeHtml(s.step) + '" class="w-24 px-2 py-1 border border-stone font-semibold" />' +
+            '<input type="text" id="adm-p1-s-badge-' + i + '" value="' + escapeHtml(s.badge) + '" class="flex-1 px-2 py-1 border border-stone" />' +
+          '</div>' +
+          '<textarea id="adm-p1-s-title-' + i + '" rows="2" class="w-full px-2.5 py-1.5 border border-stone">' + escapeHtml(s.title) + '</textarea>' +
+          '<textarea id="adm-p1-s-desc-' + i + '" rows="3" class="w-full px-2.5 py-1.5 border border-stone">' + escapeHtml(s.desc) + '</textarea>' +
+          '<input type="text" id="adm-p1-s-footer-' + i + '" value="' + escapeHtml(s.footer) + '" class="w-full px-2.5 py-1 border border-stone text-[11px]" />' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('adm-p23-list').innerHTML = SITE_DATA.signature.otherPrograms.map(function (op, i) {
+        return '<div class="bg-cream p-5 border border-stone space-y-3">' +
+          '<p class="font-semibold text-forest text-sm">' + escapeHtml(op.shortCode) + ' 수정</p>' +
+          '<input type="text" id="adm-op-title-' + i + '" value="' + escapeHtml(op.title) + '" class="w-full px-3 py-2 bg-white border border-stone" />' +
+          '<textarea id="adm-op-desc-' + i + '" rows="3" class="w-full px-3 py-2 bg-white border border-stone">' + escapeHtml(op.desc) + '</textarea>' +
+          '<label class="block text-muted">단계별 구성 (STEP 01 | 내용 형식)</label>' +
+          '<textarea id="adm-op-steps-' + i + '" rows="4" class="w-full px-3 py-2 bg-white border border-stone">' + escapeHtml(op.stepsText) + '</textarea>' +
+        '</div>';
+      }).join('');
+
+      renderAdminColumnsList();
+      renderAdminNewsList();
+
+      document.getElementById('adm-clinic-note').value = SITE_DATA.clinic.feeNote;
+      renderAdminFeesList();
+
+      const loc = SITE_DATA.location;
+      document.getElementById('adm-hours-weekday').value = loc.hoursWeekday;
+      document.getElementById('adm-hours-weekday-lunch').value = loc.hoursWeekdayLunch;
+      document.getElementById('adm-hours-weekend').value = loc.hoursWeekend;
+      document.getElementById('adm-hours-weekend-lunch').value = loc.hoursWeekendLunch;
+      document.getElementById('adm-address').value = loc.address;
+      document.getElementById('adm-lat').value = loc.lat;
+      document.getElementById('adm-lng').value = loc.lng;
+      document.getElementById('adm-subway').value = loc.subway;
+      document.getElementById('adm-parking').value = loc.parking;
+      document.getElementById('adm-phone').value = loc.phone;
+      document.getElementById('adm-kakao-name').value = loc.kakaoName;
+      document.getElementById('adm-naver-url').value = loc.naverUrl;
+      document.getElementById('adm-kakao-url').value = loc.kakaoUrl;
+
+      try {
+        const cfg = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}');
+        document.getElementById('adm-sb-url').value = cfg.url || '';
+        document.getElementById('adm-sb-key').value = cfg.key || '';
+      } catch (e) {}
+    }
+
+    function renderAdminColumnsList() {
+      document.getElementById('adm-columns-list').innerHTML = SITE_DATA.columns.map(function (col, i) {
+        return '<div class="bg-cream p-5 border border-stone space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<input type="text" id="adm-col-date-' + i + '" value="' + escapeHtml(col.date) + '" placeholder="상단 표기 (예: 햇살가득한의원 의학칼럼)" class="px-3 py-1.5 bg-white border border-stone w-64" />' +
+            '<button type="button" onclick="deleteAdminColumn(' + i + ')" class="px-3 py-1 bg-white border border-stone text-red-600 hover:bg-red-50">삭제</button>' +
+          '</div>' +
+          '<input type="text" id="adm-col-title-' + i + '" value="' + escapeHtml(col.title) + '" placeholder="칼럼 제목" class="w-full px-3 py-2 bg-white border border-stone font-semibold" />' +
+          '<input type="text" id="adm-col-summary-' + i + '" value="' + escapeHtml(col.summary) + '" placeholder="목록 요약 문구" class="w-full px-3 py-2 bg-white border border-stone" />' +
+          '<textarea id="adm-col-body-' + i + '" rows="4" placeholder="칼럼 본문 내용" class="w-full px-3 py-2 bg-white border border-stone">' + escapeHtml(col.body) + '</textarea>' +
+        '</div>';
+      }).join('');
+    }
+
+    function addAdminColumn() {
+      collectColumnsFromForm();
+      SITE_DATA.columns.unshift({
+        date: '햇살가득한의원 의학칼럼',
+        title: '새 의학칼럼 제목을 입력해 주세요',
+        summary: '목록에 표시될 한 줄 요약입니다.',
+        body: '의학칼럼 상세 내용을 입력해 주세요.'
+      });
+      renderAdminColumnsList();
+    }
+
+    function deleteAdminColumn(idx) {
+      collectColumnsFromForm();
+      SITE_DATA.columns.splice(idx, 1);
+      renderAdminColumnsList();
+    }
+
+    function collectColumnsFromForm() {
+      SITE_DATA.columns = SITE_DATA.columns.map(function (_, i) {
+        return {
+          date: (document.getElementById('adm-col-date-' + i) || {}).value || '햇살가득한의원 의학칼럼',
+          title: (document.getElementById('adm-col-title-' + i) || {}).value || '',
+          summary: (document.getElementById('adm-col-summary-' + i) || {}).value || '',
+          body: (document.getElementById('adm-col-body-' + i) || {}).value || ''
+        };
+      });
+    }
+
+    function renderAdminNewsList() {
+      document.getElementById('adm-news-list').innerHTML = SITE_DATA.news.map(function (item, i) {
+        return '<div class="bg-cream p-5 border border-stone space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<input type="text" id="adm-news-date-' + i + '" value="' + escapeHtml(item.date) + '" placeholder="상단 말머리 (예: 진료 안내, 원내 소식)" class="px-3 py-1.5 bg-white border border-stone w-64" />' +
+            '<button type="button" onclick="deleteAdminNews(' + i + ')" class="px-3 py-1 bg-white border border-stone text-red-600 hover:bg-red-50">삭제</button>' +
+          '</div>' +
+          '<input type="text" id="adm-news-title-' + i + '" value="' + escapeHtml(item.title) + '" placeholder="소식 제목" class="w-full px-3 py-2 bg-white border border-stone font-semibold" />' +
+          '<input type="text" id="adm-news-summary-' + i + '" value="' + escapeHtml(item.summary) + '" placeholder="목록 요약 문구" class="w-full px-3 py-2 bg-white border border-stone" />' +
+          '<textarea id="adm-news-body-' + i + '" rows="4" placeholder="소식 본문 내용" class="w-full px-3 py-2 bg-white border border-stone">' + escapeHtml(item.body) + '</textarea>' +
+        '</div>';
+      }).join('');
+    }
+
+    function addAdminNews() {
+      collectNewsFromForm();
+      SITE_DATA.news.unshift({
+        date: '한의원 소식',
+        title: '새 한의원 소식 제목을 입력해 주세요',
+        summary: '목록에 표시될 한 줄 요약입니다.',
+        body: '소식 상세 내용을 입력해 주세요.'
+      });
+      renderAdminNewsList();
+    }
+
+    function deleteAdminNews(idx) {
+      collectNewsFromForm();
+      SITE_DATA.news.splice(idx, 1);
+      renderAdminNewsList();
+    }
+
+    function collectNewsFromForm() {
+      SITE_DATA.news = SITE_DATA.news.map(function (_, i) {
+        return {
+          date: (document.getElementById('adm-news-date-' + i) || {}).value || '한의원 소식',
+          title: (document.getElementById('adm-news-title-' + i) || {}).value || '',
+          summary: (document.getElementById('adm-news-summary-' + i) || {}).value || '',
+          body: (document.getElementById('adm-news-body-' + i) || {}).value || ''
+        };
+      });
+    }
+
+    function renderAdminFeesList() {
+      document.getElementById('adm-fees-list').innerHTML = SITE_DATA.clinic.fees.map(function (f, i) {
+        return '<div class="grid grid-cols-12 gap-2 items-center bg-cream p-3 border border-stone">' +
+          '<input type="text" id="adm-fee-cat-' + i + '" value="' + escapeHtml(f.category) + '" placeholder="구분" class="col-span-2 px-2.5 py-1.5 bg-white border border-stone" />' +
+          '<input type="text" id="adm-fee-name-' + i + '" value="' + escapeHtml(f.name) + '" placeholder="항목명" class="col-span-4 px-2.5 py-1.5 bg-white border border-stone" />' +
+          '<input type="text" id="adm-fee-price-' + i + '" value="' + escapeHtml(f.price) + '" placeholder="금액 구간" class="col-span-3 px-2.5 py-1.5 bg-white border border-stone font-semibold" />' +
+          '<input type="text" id="adm-fee-note-' + i + '" value="' + escapeHtml(f.note) + '" placeholder="비고" class="col-span-2 px-2.5 py-1.5 bg-white border border-stone" />' +
+          '<button type="button" onclick="deleteAdminFeeRow(' + i + ')" class="col-span-1 py-1.5 bg-white border border-stone text-red-600 hover:bg-red-50">삭제</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function addAdminFeeRow() {
+      collectFeesFromForm();
+      SITE_DATA.clinic.fees.push({ category: '한방시술', name: '새 비급여 항목', price: '30,000원 ~ 50,000원', note: '진료 내용에 따라 상이' });
+      renderAdminFeesList();
+    }
+
+    function deleteAdminFeeRow(idx) {
+      collectFeesFromForm();
+      SITE_DATA.clinic.fees.splice(idx, 1);
+      renderAdminFeesList();
+    }
+
+    function collectFeesFromForm() {
+      SITE_DATA.clinic.fees = SITE_DATA.clinic.fees.map(function (_, i) {
+        return {
+          category: (document.getElementById('adm-fee-cat-' + i) || {}).value || '',
+          name: (document.getElementById('adm-fee-name-' + i) || {}).value || '',
+          price: (document.getElementById('adm-fee-price-' + i) || {}).value || '',
+          note: (document.getElementById('adm-fee-note-' + i) || {}).value || ''
+        };
+      });
+    }
+
+    function handleImageUpload(event, targetInputId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const isPng = file.type === 'image/png';
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxW = 1200;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById(targetInputId).value = isPng
+            ? canvas.toDataURL('image/png')
+            : canvas.toDataURL('image/jpeg', 0.86);
+          alert('이미지가 반영되었습니다. 상단 [변경사항 전체 저장]을 눌러 최종 저장하세요.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveAllAdminChanges() {
+      SITE_DATA.popup.enabled = document.getElementById('adm-popup-enabled').checked;
+      SITE_DATA.popup.badge = document.getElementById('adm-popup-badge').value;
+      SITE_DATA.popup.title = document.getElementById('adm-popup-title').value;
+      SITE_DATA.popup.desc = document.getElementById('adm-popup-desc').value;
+      SITE_DATA.home.heroTitle = document.getElementById('adm-hero-title').value;
+      SITE_DATA.home.heroDesc = document.getElementById('adm-hero-desc').value;
+      SITE_DATA.home.heroArch = document.getElementById('adm-hero-arch').value || 'hero-arch.jpg';
+      SITE_DATA.home.philHeading = document.getElementById('adm-phil-heading').value;
+      SITE_DATA.home.philosophies.forEach(function (p, i) {
+        p.title = document.getElementById('adm-phil-title-' + i).value;
+        p.desc = document.getElementById('adm-phil-desc-' + i).value;
+      });
+
+      SITE_DATA.about.title = document.getElementById('adm-about-title').value;
+      SITE_DATA.about.desc = document.getElementById('adm-about-desc').value;
+      SITE_DATA.about.directors.forEach(function (d, i) {
+        d.name = document.getElementById('adm-dir-name-' + i).value;
+        d.badges = document.getElementById('adm-dir-badges-' + i).value;
+        d.specialty = document.getElementById('adm-dir-spec-' + i).value;
+        d.img = document.getElementById('adm-dir-img-' + i).value;
+        d.careers = document.getElementById('adm-dir-careers-' + i).value;
+      });
+
+      SITE_DATA.signature.pageTitle = document.getElementById('adm-sig-title').value;
+      SITE_DATA.signature.pageDesc = document.getElementById('adm-sig-desc').value;
+      const p1 = SITE_DATA.signature.prog1;
+      p1.title = document.getElementById('adm-p1-title').value;
+      p1.shortTitle = p1.title;
+      p1.quote = document.getElementById('adm-p1-quote').value;
+      p1.desc = document.getElementById('adm-p1-desc').value;
+      p1.targets = document.getElementById('adm-p1-targets').value;
+      p1.steps.forEach(function (s, i) {
+        s.step = document.getElementById('adm-p1-s-step-' + i).value;
+        s.badge = document.getElementById('adm-p1-s-badge-' + i).value;
+        s.title = document.getElementById('adm-p1-s-title-' + i).value;
+        s.desc = document.getElementById('adm-p1-s-desc-' + i).value;
+        s.footer = document.getElementById('adm-p1-s-footer-' + i).value;
+      });
+      SITE_DATA.signature.otherPrograms.forEach(function (op, i) {
+        op.title = document.getElementById('adm-op-title-' + i).value;
+        op.desc = document.getElementById('adm-op-desc-' + i).value;
+        op.stepsText = document.getElementById('adm-op-steps-' + i).value;
+      });
+
+      collectColumnsFromForm();
+      collectNewsFromForm();
+
+      SITE_DATA.clinic.feeNote = document.getElementById('adm-clinic-note').value;
+      collectFeesFromForm();
+
+      const loc = SITE_DATA.location;
+      loc.hoursWeekday = document.getElementById('adm-hours-weekday').value;
+      loc.hoursWeekdayLunch = document.getElementById('adm-hours-weekday-lunch').value;
+      loc.hoursWeekend = document.getElementById('adm-hours-weekend').value;
+      loc.hoursWeekendLunch = document.getElementById('adm-hours-weekend-lunch').value;
+      loc.address = document.getElementById('adm-address').value;
+      loc.lat = parseFloat(document.getElementById('adm-lat').value) || 37.609665;
+      loc.lng = parseFloat(document.getElementById('adm-lng').value) || 127.056382;
+      loc.subway = document.getElementById('adm-subway').value;
+      loc.parking = document.getElementById('adm-parking').value;
+      loc.phone = document.getElementById('adm-phone').value;
+      loc.kakaoName = document.getElementById('adm-kakao-name').value;
+      loc.naverUrl = document.getElementById('adm-naver-url').value;
+      loc.kakaoUrl = document.getElementById('adm-kakao-url').value;
+
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(SITE_DATA));
+      renderAllSections();
+      resetMapCenter();
+
+      const cfg = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}');
+      if (cfg.url && cfg.key) {
+        try {
+          const res = await fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/clinic_cms', {
+            method: 'POST',
+            headers: {
+              'apikey': cfg.key,
+              'Authorization': 'Bearer ' + cfg.key,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({ id: 'main', payload: SITE_DATA, updated_at: new Date().toISOString() })
+          });
+          if (res.ok) {
+            alert('모든 변경사항이 저장되었으며, 클라우드 DB(모든 방문자 화면)에도 실시간 반영되었습니다.');
+            return;
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      alert('모든 변경사항이 저장되어 홈페이지에 즉시 반영되었습니다.');
+    }
+
+    async function saveCloudConfig() {
+      const url = document.getElementById('adm-sb-url').value.trim();
+      const key = document.getElementById('adm-sb-key').value.trim();
+      if (!url || !key) {
+        alert('Supabase Project URL과 Anon Public Key를 모두 입력해 주세요.');
+        return;
+      }
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url: url, key: key }));
+      document.getElementById('db-status-badge').innerText = 'Supabase 실시간 클라우드 동기화 활성';
+      await saveAllAdminChanges();
+    }
+
+    function changeAdminPassword() {
+      const newPw = document.getElementById('adm-new-pw').value.trim();
+      if (newPw.length < 4) {
+        alert('비밀번호는 4자 이상으로 입력해 주세요.');
+        return;
+      }
+      SITE_DATA.adminPassword = newPw;
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(SITE_DATA));
+      document.getElementById('adm-new-pw').value = '';
+      alert('관리자 비밀번호가 변경되었습니다. 다음 로그인부터 새 비밀번호를 사용해 주세요.');
+    }
+
+    function exportSiteJson() {
+      const blob = new Blob([JSON.stringify(SITE_DATA, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sunshine-kmc-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importSiteJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          SITE_DATA = deepMerge(JSON.parse(JSON.stringify(DEFAULT_SITE_DATA)), imported);
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(SITE_DATA));
+          populateAdminForms();
+          renderAllSections();
+          alert('백업 데이터를 성공적으로 불러와 적용했습니다.');
+        } catch (err) {
+          alert('올바른 JSON 백업 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaultData() {
+      if (!confirm('모든 수정 내역을 초기 기본값으로 되돌리시겠습니까?')) return;
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
+      SITE_DATA = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+      populateAdminForms();
+      renderAllSections();
+      alert('초기 기본값으로 복원되었습니다.');
+    }
+
+    function checkInitialHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (['home', 'about', 'signature', 'columns', 'news', 'noncovered', 'reservation', 'admin'].indexOf(hash) !== -1) {
+        navigateTo(hash);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async function () {
+      await loadSiteData();
+      checkInitialHash();
+    });
+  </script>
+</body>
+</html>
